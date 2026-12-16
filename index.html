@@ -54,11 +54,9 @@
                     <li>
                         <a href="https://saadimotors.pk/sell-your-car">Sell your car</a>
                     </li>
+                    <li><a href="#bidding">Bidding</a></li>
                     <li>
                         <a href="https://saadimotors.pk/contact">Contact</a>
-                    </li>
-                    <li>
-                        <a href="#admin" class="sm-admin-link" id="smOpenAdmin" title="Admin login">Admin</a>
                     </li>
                 </ul>
                 <a class="btn btn-wa" href="https://wa.me/923345533466?text=Assalam%20o%20Alaikum%2C%20I%20have%20a%20question%20about%20a%20car%20at%20Saadi%20Motors.">WhatsApp us</a>
@@ -454,208 +452,7 @@
                 </div>
             </div>
         </section>
-        
-<style id="sm-auction-demo-css">
-.sm-auction-section{background:#f6f8fb;color:#172033}
-.sm-auction-kicker{display:inline-block;color:#0e7490;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:8px}
-.sm-demo-badge{background:#fff1df;color:#9a4c00;border:1px solid #ffd9ad;padding:8px 12px;border-radius:30px;font-size:11px;font-weight:800;white-space:nowrap}
-.sm-demo-note{background:#fff;border:1px solid #dbe3ec;border-left:4px solid #0e7490;padding:14px 16px;border-radius:10px;margin:0 0 22px;color:#425066;font-size:13px}
-.sm-bid-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.sm-bid-card{background:#fff;border:1px solid #e1e7ef;border-radius:16px;overflow:hidden;box-shadow:0 8px 25px rgba(15,23,42,.06);display:flex;flex-direction:column}
-.sm-bid-card>img{width:100%;height:175px;object-fit:cover;background:#e8edf3}
-.sm-bid-card-body{padding:16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
-.sm-live-pill{font-size:10px;font-weight:800;letter-spacing:1px;color:#087f5b;background:#e7f8f0;padding:5px 8px;border-radius:20px}
-.sm-live-pill span{display:inline-block;width:7px;height:7px;background:#10b981;border-radius:50%;margin-right:5px}
-.sm-bid-card h3{font-size:17px;line-height:1.3;margin:12px 0 6px;color:#152238}
-.sm-asking{font-size:12px;color:#667085;margin:0 0 15px}
-.sm-highbid-label{font-size:11px;color:#667085}
-.sm-highbid{font-size:21px;font-weight:850;color:#0e7490;margin:3px 0 13px}
-.sm-bid-meta{display:flex;justify-content:space-between;gap:8px;width:100%;font-size:11px;color:#667085;border-top:1px solid #edf0f4;padding-top:11px;margin-top:auto;margin-bottom:13px}
-.sm-bid-card .sm-place-bid{width:100%;cursor:pointer}
-.sm-car-link{font-size:12px;color:#0e7490;text-decoration:none;margin:12px auto 0}
-.sm-modal{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:18px}
-.sm-modal.is-open{display:flex}.sm-modal-backdrop{position:absolute;inset:0;background:rgba(8,16,30,.72);backdrop-filter:blur(4px)}
-.sm-modal-panel{position:relative;background:#fff;color:#172033;border-radius:18px;width:min(100%,470px);max-height:90vh;overflow:auto;padding:28px;box-shadow:0 25px 80px rgba(0,0,0,.3)}
-.sm-modal-panel h2{font-size:26px;margin:0 0 5px}.sm-modal-car{color:#0e7490;font-weight:700;margin:0 0 18px}
-.sm-modal-close{position:absolute;right:14px;top:10px;border:0;background:#eef2f6;border-radius:50%;width:34px;height:34px;font-size:24px;cursor:pointer}
-#smBidForm>label:not(.sm-notify-choice){display:block;font-size:12px;font-weight:700;margin:13px 0;color:#344054}
-#smBidForm input:not([type=checkbox]){display:block;width:100%;padding:12px;border:1px solid #d0d8e2;border-radius:9px;margin-top:6px;font:inherit;color:#172033;box-sizing:border-box}
-.sm-notify-choice{display:flex;gap:11px;align-items:flex-start;border:1px solid #dbe3ec;background:#f8fafc;padding:13px;border-radius:10px;margin:16px 0;cursor:pointer}
-.sm-notify-choice input{width:18px;height:18px;margin-top:2px;accent-color:#0e7490}
-.sm-notify-choice b,.sm-notify-choice small{display:block}.sm-notify-choice b{font-size:13px}.sm-notify-choice small{font-size:11px;color:#667085;line-height:1.45;margin-top:3px}
-.sm-notice{font-size:12px;color:#475467;margin:-5px 0 14px;min-height:18px}
-.sm-privacy-note{font-size:10px;color:#98a2b3;text-align:center;margin:12px 0 0}
-.sm-toast{position:fixed;z-index:100000;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#142235;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;box-shadow:0 8px 30px #0003;transition:.25s;max-width:calc(100% - 32px);text-align:center}
-.sm-toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:1050px){.sm-bid-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.sm-bid-grid{grid-template-columns:1fr}.sm-bid-card>img{height:205px}.sm-modal-panel{padding:22px}}
-
-.sm-quick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
-.sm-quick button{flex:1;min-width:70px;border:1px solid #d0d8e2;background:#f8fafc;border-radius:8px;padding:9px 6px;font-weight:700;cursor:pointer;color:#172033;font-size:12px}
-.sm-quick button:hover{background:#eef6ff;border-color:#0e7490;color:#0e7490}
-.sm-history{margin-top:18px;border-top:1px solid #edf0f4;padding-top:14px}
-.sm-history h4{margin:0 0 10px;font-size:13px;color:#344054}
-.sm-history table{width:100%;border-collapse:collapse;font-size:12px}
-.sm-history th,.sm-history td{padding:8px 6px;border-bottom:1px solid #edf0f4;text-align:left}
-.sm-history th{color:#667085;font-size:10px;text-transform:uppercase}
-.sm-reserve{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;letter-spacing:.5px;padding:3px 8px;border-radius:20px;background:#fff1df;color:#9a4c00}
-.sm-reserve.met{background:#e7f8f0;color:#087f5b}
-.sm-howto{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
-.sm-howto .step{background:#fff;border:1px solid #e1e7ef;border-radius:12px;padding:14px}
-.sm-howto .step b{display:block;color:#0e7490;margin-bottom:4px;font-size:12px}
-.sm-howto .step span{font-size:12px;color:#425066;line-height:1.4}
-@media(max-width:900px){.sm-bid-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-howto{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.sm-bid-grid{grid-template-columns:1fr}.sm-howto{grid-template-columns:1fr}}
-
-
-/* Admin panel */
-.sm-admin-link{font-size:12px;opacity:.85;margin-left:10px}
-.sm-admin{display:none;position:fixed;inset:0;z-index:100000;background:#f3f5f8;overflow:auto}
-.sm-admin.is-open{display:block}
-.sm-admin-top{background:#142235;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.sm-admin-top h1{margin:0;font-size:18px;letter-spacing:.3px}
-.sm-admin-wrap{max-width:1100px;margin:0 auto;padding:20px 16px}
-.sm-admin-panel{background:#fff;border:1px solid #e4e8ef;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px rgba(23,43,68,.05)}
-.sm-admin-login{max-width:420px;margin:8vh auto}
-.sm-admin-login h2{margin:0 0 6px}
-.sm-admin-field{display:grid;gap:6px;margin:12px 0}
-.sm-admin-field label{font-weight:700;font-size:12px;color:#344054}
-.sm-admin-field input{width:100%;padding:11px;border:1px solid #ccd4df;border-radius:8px;font:inherit;box-sizing:border-box}
-.sm-admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.sm-admin-stat{padding:14px;background:#f7f8fa;border-radius:10px}
-.sm-admin-stat span{display:block;color:#667085;font-size:12px}
-.sm-admin-stat strong{font-size:22px;display:block;margin-top:4px}
-.sm-admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.sm-admin-tabs button{background:#e9edf3;color:#25364b;border:0;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
-.sm-admin-tabs button.active{background:#c79a45;color:#171717}
-.sm-admin-table-wrap{overflow:auto}
-.sm-admin-table{width:100%;border-collapse:collapse;min-width:640px;font-size:13px}
-.sm-admin-table th,.sm-admin-table td{text-align:left;padding:10px;border-bottom:1px solid #e4e8ef;vertical-align:top}
-.sm-admin-table th{font-size:11px;text-transform:uppercase;color:#667085}
-.sm-admin-muted{color:#667085;font-size:13px}
-.sm-admin-actions{display:flex;gap:8px;flex-wrap:wrap}
-.sm-admin-btn{background:#142235;color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
-.sm-admin-btn.secondary{background:#e9edf3;color:#25364b}
-.sm-admin-btn.gold{background:#c79a45;color:#171717}
-.sm-admin-btn.danger{background:#a83232;color:#fff}
-.sm-admin-notice{padding:10px 12px;border-radius:8px;background:#fff5df;color:#735314;margin:12px 0;font-size:13px}
-.sm-admin-msg{font-size:13px;color:#667085;margin-top:8px}
-.sm-admin-hidden{display:none!important}
-@media(max-width:700px){.sm-admin-grid{grid-template-columns:1fr 1fr}}
-
-</style>
-
-<section class="sec sm-auction-section" id="live-bidding">
- <div class="wrap">
-  <div class="sec-head"><div><span class="sm-auction-kicker">SAADI MOTORS • LIVE AUCTION DEMO</span><h2>Bid for your next car</h2><p>Try the live bidding experience on cars currently listed at our Attock showroom.</p></div><span class="sm-demo-badge">DEMO MODE</span></div>
-  
-  <div class="sm-howto">
-    <div class="step"><b>#01 Browse</b><span>Pick a car from the live auction grid below.</span></div>
-    <div class="step"><b>#02 Review</b><span>Check asking price, current high bid and countdown.</span></div>
-    <div class="step"><b>#03 Place bid</b><span>Enter name, WhatsApp and an amount higher than the current high.</span></div>
-    <div class="step"><b>#04 Contact</b><span>Showroom facilitates the deal on WhatsApp — platform does not take vehicle payment.</span></div>
-  </div>
-
-  <div class="sm-demo-note"><b>Demo only:</b> bids are saved in this browser unless Firebase is configured. No real purchase offer or sale is created.</div>
-  <div class="sm-bid-grid"><article class="sm-bid-card" data-car="nissan-sunny-1987-sm-1120" data-name="Nissan Sunny Dx 1987" data-start="650000">
-      <img src="https://saadimotors.pk/storage/cars/120/869665ae-e861-4ecb-947d-1118084c19fc-m.webp" alt="Nissan Sunny Dx 1987" loading="lazy">
-      <div class="sm-bid-card-body"><div class="sm-live-pill"><span></span> DEMO LIVE</div>
-      <h3>Nissan Sunny Dx 1987</h3><p class="sm-asking">Showroom asking price: <b>PKR 6.5 lakh</b></p>
-      <div class="sm-highbid-label">Current highest demo bid</div><div class="sm-highbid" id="high-nissan-sunny-1987-sm-1120">PKR 650,000</div>
-      <div class="sm-bid-meta"><span>Ends in <b class="sm-countdown" data-end="24">24:00:00</b></span><span class="sm-bid-count" id="count-nissan-sunny-1987-sm-1120">0 bids</span></div>
-      <button class="btn btn-accent sm-place-bid" type="button" data-open-bid="nissan-sunny-1987-sm-1120">Place a bid</button>
-      <a class="sm-car-link" href="https://saadimotors.pk/car/nissan-sunny-1987-sm-1120" target="_blank" rel="noopener">View car details</a></div></article>
-<article class="sm-bid-card" data-car="toyota-corolla-2018-sm-1119" data-name="Toyota Corolla Gli 2018" data-start="4800000">
-      <img src="https://saadimotors.pk/storage/cars/119/5cac0d38-78c7-474b-8acd-7c88c17298d5-m.webp" alt="Toyota Corolla Gli 2018" loading="lazy">
-      <div class="sm-bid-card-body"><div class="sm-live-pill"><span></span> DEMO LIVE</div>
-      <h3>Toyota Corolla Gli 2018</h3><p class="sm-asking">Showroom asking price: <b>PKR 48 lakh</b></p>
-      <div class="sm-highbid-label">Current highest demo bid</div><div class="sm-highbid" id="high-toyota-corolla-2018-sm-1119">PKR 4,800,000</div>
-      <div class="sm-bid-meta"><span>Ends in <b class="sm-countdown" data-end="24">24:00:00</b></span><span class="sm-bid-count" id="count-toyota-corolla-2018-sm-1119">0 bids</span></div>
-      <button class="btn btn-accent sm-place-bid" type="button" data-open-bid="toyota-corolla-2018-sm-1119">Place a bid</button>
-      <a class="sm-car-link" href="https://saadimotors.pk/car/toyota-corolla-2018-sm-1119" target="_blank" rel="noopener">View car details</a></div></article>
-<article class="sm-bid-card" data-car="toyota-corolla-2023-sm-1118" data-name="Toyota Corolla Grande X 2023" data-start="6800000">
-      <img src="https://saadimotors.pk/storage/cars/118/8dbf46c5-9d13-4ea2-8237-ae08a9dd1783-m.webp" alt="Toyota Corolla Grande X 2023" loading="lazy">
-      <div class="sm-bid-card-body"><div class="sm-live-pill"><span></span> DEMO LIVE</div>
-      <h3>Toyota Corolla Grande X 2023</h3><p class="sm-asking">Showroom asking price: <b>PKR 68 lakh</b></p>
-      <div class="sm-highbid-label">Current highest demo bid</div><div class="sm-highbid" id="high-toyota-corolla-2023-sm-1118">PKR 6,800,000</div>
-      <div class="sm-bid-meta"><span>Ends in <b class="sm-countdown" data-end="24">24:00:00</b></span><span class="sm-bid-count" id="count-toyota-corolla-2023-sm-1118">0 bids</span></div>
-      <button class="btn btn-accent sm-place-bid" type="button" data-open-bid="toyota-corolla-2023-sm-1118">Place a bid</button>
-      <a class="sm-car-link" href="https://saadimotors.pk/car/toyota-corolla-2023-sm-1118" target="_blank" rel="noopener">View car details</a></div></article>
-<article class="sm-bid-card" data-car="toyota-prado-1997-sm-1117" data-name="Toyota Prado TZ 1997" data-start="5900000">
-      <img src="https://saadimotors.pk/storage/cars/117/4cbd22fc-917e-42d9-b1ea-a6284ec48a69-m.webp" alt="Toyota Prado TZ 1997" loading="lazy">
-      <div class="sm-bid-card-body"><div class="sm-live-pill"><span></span> DEMO LIVE</div>
-      <h3>Toyota Prado TZ 1997</h3><p class="sm-asking">Showroom asking price: <b>PKR 59 lakh</b></p>
-      <div class="sm-highbid-label">Current highest demo bid</div><div class="sm-highbid" id="high-toyota-prado-1997-sm-1117">PKR 5,900,000</div>
-      <div class="sm-bid-meta"><span>Ends in <b class="sm-countdown" data-end="24">24:00:00</b></span><span class="sm-bid-count" id="count-toyota-prado-1997-sm-1117">0 bids</span></div>
-      <button class="btn btn-accent sm-place-bid" type="button" data-open-bid="toyota-prado-1997-sm-1117">Place a bid</button>
-      <a class="sm-car-link" href="https://saadimotors.pk/car/toyota-prado-1997-sm-1117" target="_blank" rel="noopener">View car details</a></div></article>
-<article class="sm-bid-card" data-car="toyota-corolla-2004-sm-1116" data-name="Toyota Corolla XLi 2004" data-start="1900000">
-      <img src="https://saadimotors.pk/storage/cars/116/4a2258e9-b175-4e87-9522-8120c022157a-m.webp" alt="Toyota Corolla XLi 2004" loading="lazy">
-      <div class="sm-bid-card-body"><div class="sm-live-pill"><span></span> DEMO LIVE</div>
-      <h3>Toyota Corolla XLi 2004</h3><p class="sm-asking">Showroom asking price: <b>PKR 19 lakh</b></p>
-      <div class="sm-highbid-label">Current highest demo bid</div><div class="sm-highbid" id="high-toyota-corolla-2004-sm-1116">PKR 1,900,000</div>
-      <div class="sm-bid-meta"><span>Ends in <b class="sm-countdown" data-end="24">24:00:00</b></span><span class="sm-bid-count" id="count-toyota-corolla-2004-sm-1116">0 bids</span></div>
-      <button class="btn btn-accent sm-place-bid" type="button" data-open-bid="toyota-corolla-2004-sm-1116">Place a bid</button>
-      <a class="sm-car-link" href="https://saadimotors.pk/car/toyota-corolla-2004-sm-1116" target="_blank" rel="noopener">View car details</a></div></article>
-<article class="sm-bid-card" data-car="suzuki-wagon-r-2017-sm-1114" data-name="Suzuki Wagon R X 2017" data-start="2950000">
-      <img src="https://saadimotors.pk/storage/cars/114/f8a56720-0b68-42d7-9a4b-84340d38da26-m.webp" alt="Suzuki Wagon R X 2017" loading="lazy">
-      <div class="sm-bid-card-body"><div class="sm-live-pill"><span></span> DEMO LIVE</div>
-      <h3>Suzuki Wagon R X 2017</h3><p class="sm-asking">Showroom asking price: <b>PKR 29.5 lakh</b></p>
-      <div class="sm-highbid-label">Current highest demo bid</div><div class="sm-highbid" id="high-suzuki-wagon-r-2017-sm-1114">PKR 2,950,000</div>
-      <div class="sm-bid-meta"><span>Ends in <b class="sm-countdown" data-end="24">24:00:00</b></span><span class="sm-bid-count" id="count-suzuki-wagon-r-2017-sm-1114">0 bids</span></div>
-      <button class="btn btn-accent sm-place-bid" type="button" data-open-bid="suzuki-wagon-r-2017-sm-1114">Place a bid</button>
-      <a class="sm-car-link" href="https://saadimotors.pk/car/suzuki-wagon-r-2017-sm-1114" target="_blank" rel="noopener">View car details</a></div></article>
-<article class="sm-bid-card" data-car="honda-city-2024-sm-1113" data-name="Honda City 2024" data-start="4850000">
-      <img src="https://saadimotors.pk/storage/cars/113/8c9886ab-4023-4e42-88f9-851eec504a9d-m.webp" alt="Honda City 2024" loading="lazy">
-      <div class="sm-bid-card-body"><div class="sm-live-pill"><span></span> DEMO LIVE</div>
-      <h3>Honda City 2024</h3><p class="sm-asking">Showroom asking price: <b>PKR 48.5 lakh</b></p>
-      <div class="sm-highbid-label">Current highest demo bid</div><div class="sm-highbid" id="high-honda-city-2024-sm-1113">PKR 4,850,000</div>
-      <div class="sm-bid-meta"><span>Ends in <b class="sm-countdown" data-end="24">24:00:00</b></span><span class="sm-bid-count" id="count-honda-city-2024-sm-1113">0 bids</span></div>
-      <button class="btn btn-accent sm-place-bid" type="button" data-open-bid="honda-city-2024-sm-1113">Place a bid</button>
-      <a class="sm-car-link" href="https://saadimotors.pk/car/honda-city-2024-sm-1113" target="_blank" rel="noopener">View car details</a></div></article>
-<article class="sm-bid-card" data-car="honda-civic-2019-sm-1112" data-name="Honda Civic UG 2019" data-start="5100000">
-      <img src="https://saadimotors.pk/storage/cars/112/affcb586-d327-4c80-b28f-60232298894b-m.webp" alt="Honda Civic UG 2019" loading="lazy">
-      <div class="sm-bid-card-body"><div class="sm-live-pill"><span></span> DEMO LIVE</div>
-      <h3>Honda Civic UG 2019</h3><p class="sm-asking">Showroom asking price: <b>PKR 51 lakh</b></p>
-      <div class="sm-highbid-label">Current highest demo bid</div><div class="sm-highbid" id="high-honda-civic-2019-sm-1112">PKR 5,100,000</div>
-      <div class="sm-bid-meta"><span>Ends in <b class="sm-countdown" data-end="24">24:00:00</b></span><span class="sm-bid-count" id="count-honda-civic-2019-sm-1112">0 bids</span></div>
-      <button class="btn btn-accent sm-place-bid" type="button" data-open-bid="honda-civic-2019-sm-1112">Place a bid</button>
-      <a class="sm-car-link" href="https://saadimotors.pk/car/honda-civic-2019-sm-1112" target="_blank" rel="noopener">View car details</a></div></article></div>
- </div>
-</section>
-<div class="sm-modal" id="smBidModal" aria-hidden="true">
- <div class="sm-modal-backdrop" data-close-bid></div><div class="sm-modal-panel" role="dialog" aria-modal="true" aria-labelledby="smModalTitle">
-  <button type="button" class="sm-modal-close" data-close-bid aria-label="Close">×</button>
-  <div class="sm-auction-kicker">SAADI MOTORS • LIVE BID</div>
-  <h2 id="smModalTitle">Place your bid</h2>
-  <p class="sm-modal-car" id="smModalCar"></p>
-  <form id="smBidForm">
-   <label>Your name<input id="smBidName" maxlength="60" required placeholder="Enter your name"></label>
-   <label>WhatsApp number<input id="smBidPhone" type="tel" maxlength="20" required placeholder="+92 300 1234567"></label>
-   <label>Your bid (PKR)<input id="smBidAmount" type="number" min="1" step="1000" required placeholder="Enter amount in PKR"></label>
-   <div class="sm-quick" id="smQuickAdds">
-     <button type="button" data-add="10000">+10,000</button>
-     <button type="button" data-add="20000">+20,000</button>
-     <button type="button" data-add="30000">+30,000</button>
-     <button type="button" data-add="50000">+50,000</button>
-   </div>
-   <p class="sm-privacy-note" id="smBidRange" style="margin-top:4px">Your bid must be higher than the current highest bid.</p>
-   <label class="sm-notify-choice"><input id="smSendNotification" type="checkbox"><span><b>Notify me</b><small>Get a browser notification on this device (demo). Firebase push optional.</small></span></label>
-   <div class="sm-notice" id="smNotifyStatus" aria-live="polite">Notifications are off until you tick the box.</div>
-   <button class="btn btn-accent" type="submit" style="width:100%">Place bid</button>
-   <p class="sm-privacy-note">Demo only — no real purchase or payment. Contact the showroom on WhatsApp to complete any deal.</p>
-  </form>
-  <div class="sm-history">
-    <h4>Recent bids on this car</h4>
-    <table>
-      <thead><tr><th>#</th><th>Bidder</th><th>Amount</th><th>Time</th></tr></thead>
-      <tbody id="smHistoryBody"><tr><td colspan="4">No bids yet.</td></tr></tbody>
-    </table>
-  </div>
- </div>
-</div>
-<div class="sm-toast" id="smToast" role="status" aria-live="polite"></div>
-<section class="sec dark" id="cars">
+        <section class="sec dark" id="cars">
             <div class="wrap">
                 <div class="sec-head">
                     <div>
@@ -786,6 +583,98 @@
                 </div>
             </div>
         </section>
+        <section class="sec" id="bidding">
+<div class="wrap">
+<div class="sec-head"><div><h2>Weekly bidding</h2><p id="bdStatus"></p></div><button type="button" class="bd-b line" id="bdAdminBtn">Admin</button></div>
+<div class="bd-grid" id="bdPublic"></div>
+</div>
+</section>
+<div id="bdAdmin" hidden>
+<header><b>Saadi Motors bidding dashboard</b><button type="button" class="bd-b" data-act="close">Close</button></header>
+<main>
+<div class="bd-stats" id="bdStats"></div>
+<div class="bd-panel"><h3>Weekly schedule (Pakistan time)</h3><div class="bd-row">
+<label>Opens on<select id="sDay"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></label>
+<label>At<input type="time" id="sTime"></label><label>Runs for (hours)<input type="number" id="sHours" min="1" max="168"></label>
+<button type="button" class="bd-b" data-act="sched">Save schedule</button></div></div>
+<div class="bd-panel"><h3 id="fTitle">Add a car</h3><div class="bd-row">
+<label>Pick from your showroom<select id="fPick"></select></label><label>Car name<input id="fName"></label>
+<label>Starting bid (PKR)<input type="number" id="fStart" min="1"></label><label>Asking price (PKR)<input type="number" id="fAsk" min="1"></label>
+<label>Minimum raise (PKR)<input type="number" id="fStep" min="1" value="10000"></label><label>Pictures<input type="file" id="fPics" accept="image/*" multiple></label></div>
+<label>Description<textarea id="fDesc" rows="3"></textarea></label>
+<div class="bd-thumbs" id="fThumbs"></div>
+<label class="bd-check"><input type="checkbox" id="fVer"> Saadi Motors Verified badge</label>
+<label class="bd-check"><input type="checkbox" id="fOn" checked> Show in bidding list</label>
+<button type="button" class="bd-b" data-act="save">Save car</button> <button type="button" class="bd-b line" data-act="reset">Clear form</button></div>
+<div class="bd-panel"><h3>Cars and bids</h3><div id="bdList"></div></div>
+</main>
+</div>
+<style>
+#bidding .bd-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.bd-card{border:1px solid #d9dde3;border-radius:14px;overflow:hidden;background:#fff;color:#14181f}
+.bd-card>div{padding:14px}.bd-card .main{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.bd-ver{display:inline-block;background:#0b6b4f;color:#fff;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700}
+.bd-bar{height:8px;background:#e6e9ee;border-radius:9px;margin:8px 0}.bd-bar i{display:block;height:100%;background:#0b6b4f;border-radius:9px}
+.bd-b{background:#14181f;color:#fff;border:1px solid #14181f;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}
+.bd-b.line{background:#fff;color:#14181f}.bd-b:disabled{opacity:.45;cursor:default}
+#bidding input,#bdAdmin input,#bdAdmin select,#bdAdmin textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #c5cad3;border-radius:8px;font:inherit;background:#fff;color:#14181f;margin:4px 0 8px}
+#bdAdmin{position:fixed;inset:0;z-index:99999;background:#f1f3f6;color:#14181f;overflow:auto}
+#bdAdmin[hidden]{display:none}
+#bdAdmin header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#14181f;color:#fff}
+#bdAdmin main{max-width:1000px;margin:auto;padding:20px}
+.bd-panel,.bd-stats>div{background:#fff;border:1px solid #d9dde3;border-radius:12px;padding:16px;margin-bottom:16px}
+.bd-stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.bd-stats b{display:block;font-size:26px}
+.bd-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:end}
+#bdAdmin .bd-check{display:block;margin-bottom:10px}#bdAdmin .bd-check input{width:auto}
+.bd-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.bd-thumbs img{width:72px;height:54px;object-fit:cover;border-radius:6px;cursor:pointer}
+.bd-item{border-top:1px solid #e6e9ee;padding:12px 0}
+</style>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)},KEY='saadiBid',db={day:0,time:'10:00',hours:48,pin:'',lots:[]},editing=null,pics=[],authed=false;
+function load(){try{Object.assign(db,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert('Browser storage is full or blocked. Use fewer pictures.');load();return false}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function rs(n){return'PKR '+Number(n).toLocaleString('en-PK')}
+function week(){var off=18e6,n=new Date(Date.now()+off),t=db.time.split(':'),s=new Date(n);s.setUTCHours(+t[0],+t[1],0,0);s.setUTCDate(s.getUTCDate()-((n.getUTCDay()-db.day+7)%7));if(s>n)s.setUTCDate(s.getUTCDate()-7);var a=s-off,end=a+db.hours*36e5,live=Date.now()<end;return{id:a,live:live,when:live?end:a+6048e5}}
+function top(l){var w=week().id;return l.bids.filter(function(b){return b.w===w}).sort(function(a,b){return b.a-a.a})[0]}
+function next(l){var t=top(l);return t?Math.min(t.a+l.step,l.ask):l.start}
+function badge(l){return l.ver?'<span class="bd-ver">✓ Saadi Motors Verified</span>':''}
+function render(){
+var w=week(),d=new Date(w.when).toLocaleString('en-PK',{timeZone:'Asia/Karachi',weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+$('bdStatus').textContent=(w.live?'Bidding is live. Closes ':'Bidding is closed. Opens ')+d+'.';
+var on=db.lots.filter(function(l){return l.on});
+$('bdPublic').innerHTML=on.map(function(l){var t=top(l),done=t&&t.a>=l.ask,open=w.live&&!done;return'<article class="bd-card">'+(l.pics[0]?'<img class="main" src="'+esc(l.pics[0])+'" alt="'+esc(l.name)+'">':'')+'<div>'+badge(l)+'<h3>'+esc(l.name)+'</h3><p>'+esc(l.desc)+'</p><div class="bd-thumbs">'+l.pics.slice(1).map(function(p){return'<img data-act="view" src="'+esc(p)+'" alt="">'}).join('')+'</div><p>Starts at '+rs(l.start)+'<br>Asking '+rs(l.ask)+'<br><b>'+(t?'Highest bid '+rs(t.a):'No bids yet')+'</b></p><div class="bd-bar"><i style="width:'+(t?Math.min(100,t.a/l.ask*100):0)+'%"></i></div>'+(open?'<input placeholder="Your name" aria-label="Your name" id="n'+l.id+'"><input type="tel" placeholder="Phone number" aria-label="Phone number" id="p'+l.id+'"><input type="number" aria-label="Your bid" id="a'+l.id+'" value="'+next(l)+'">':'')+'<button type="button" class="bd-b" data-act="bid" data-id="'+l.id+'"'+(open?'':' disabled')+'>'+(done?'Asking price reached':w.live?'Place bid':'Bidding closed')+'</button></div></article>'}).join('')||'<p>No cars are listed for bidding yet.</p>';
+if(!authed)return;
+$('bdStats').innerHTML=[['Cars saved',db.lots.length],['In bidding list',on.length],['Bids this week',db.lots.reduce(function(s,l){return s+l.bids.filter(function(b){return b.w===w.id}).length},0)],['Status',w.live?'Live':'Closed']].map(function(x){return'<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('');
+$('bdList').innerHTML=db.lots.map(function(l){var k=' data-id="'+l.id+'"';return'<div class="bd-item"><b>'+esc(l.name)+'</b> '+badge(l)+'<br>'+(l.on?'In bidding list':'Removed from list')+', start '+rs(l.start)+', asking '+rs(l.ask)+'<br><button type="button" class="bd-b" data-act="toggle"'+k+'>'+(l.on?'Remove from bidding':'Add to bidding')+'</button> <button type="button" class="bd-b line" data-act="edit"'+k+'>Edit</button> <button type="button" class="bd-b line" data-act="del"'+k+'>Delete</button><details><summary>Bids ('+l.bids.length+')</summary>'+l.bids.slice().reverse().map(function(b){return'<div>'+rs(b.a)+', '+esc(b.n)+', '+esc(b.p)+', '+new Date(b.t).toLocaleDateString('en-PK')+'</div>'}).join('')+'</details></div>'}).join('')||'<p>Add your first car with the form above.</p>';
+}
+var stock=[].map.call(document.querySelectorAll('li.rowc'),function(r){var p=r.getAttribute('data-price')||'',i=r.querySelector('img');return{name:r.querySelector('h3').textContent.trim(),ask:Math.round(parseFloat(p.replace(/[^0-9.]/g,''))*(/crore/i.test(p)?1e7:/lakh/i.test(p)?1e5:1))||'',img:i?i.src:''}});
+$('fPick').innerHTML='<option value="">Other car</option>'+stock.map(function(s,i){return'<option value="'+i+'">'+esc(s.name)+'</option>'}).join('');
+$('fPick').onchange=function(){var s=stock[this.value];if(!s||this.value==='')return;$('fName').value=s.name;$('fAsk').value=s.ask;pics=s.img?[s.img]:[];thumbs()};
+function thumbs(){$('fThumbs').innerHTML=pics.map(function(p,i){return'<img src="'+esc(p)+'" data-act="unpic" data-id="'+i+'" title="Click to remove" alt="Remove picture">'}).join('')}
+$('fPics').onchange=function(){[].forEach.call(this.files,function(f){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,900/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pics.push(c.toDataURL('image/jpeg',.7));URL.revokeObjectURL(u);thumbs()};im.src=u});this.value=''};
+function fill(l){editing=l?l.id:null;$('fTitle').textContent=l?'Edit car':'Add a car';[['fName','name'],['fStart','start'],['fAsk','ask'],['fDesc','desc']].forEach(function(f){$(f[0]).value=l?l[f[1]]:''});$('fStep').value=l?l.step:10000;$('fVer').checked=!!(l&&l.ver);$('fOn').checked=l?l.on:true;$('fPick').value='';pics=l?l.pics.slice():[];thumbs()}
+function openAdmin(){load();if(!db.pin){var n=prompt('Set an admin PIN');if(!n)return;db.pin=n;save()}else if(prompt('Admin PIN')!==db.pin)return;authed=true;$('sDay').value=db.day;$('sTime').value=db.time;$('sHours').value=db.hours;$('bdAdmin').hidden=false;document.documentElement.style.overflow='hidden';render()}
+$('bdAdminBtn').onclick=openAdmin;
+function click(e){var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,id=el.dataset.id;
+if(a==='view'){var m=el.closest('article').querySelector('.main'),s=m.src;m.src=el.src;el.src=s;return}
+if(a==='unpic'){pics.splice(id,1);thumbs();return}
+if(a==='close'){authed=false;$('bdAdmin').hidden=true;document.documentElement.style.overflow='';return}
+if(a==='reset'){fill();return}
+load();var l=db.lots.find(function(x){return x.id==(a==='save'?editing:id)});
+if(a==='bid'){var n=$('n'+id).value.trim(),p=$('p'+id).value.trim(),v=Number($('a'+id).value);if(!l||!l.on||!week().live)return render();if(!n||p.replace(/\D/g,'').length<10)return alert('Enter your name and a valid phone number.');if(v<next(l)||v>l.ask)return alert('Bid between '+rs(next(l))+' and '+rs(l.ask)+'.');l.bids.push({n:n,p:p,a:v,w:week().id,t:Date.now()});if(save())alert('Your bid is placed.')}
+if(a==='sched'){db.day=+$('sDay').value;db.time=$('sTime').value||'10:00';db.hours=Math.min(168,Math.max(1,+$('sHours').value||48));if(save())alert('Schedule saved.')}
+if(a==='save'){var o={name:$('fName').value.trim(),start:+$('fStart').value,ask:+$('fAsk').value,step:+$('fStep').value||10000,desc:$('fDesc').value.trim(),ver:$('fVer').checked,on:$('fOn').checked,pics:pics.slice()};if(!o.name||!(o.start>0)||!(o.ask>=o.start))return alert('Enter a name, a starting bid and an asking price that is not lower than the starting bid.');if(l)Object.assign(l,o);else db.lots.push(Object.assign(o,{id:Date.now(),bids:[]}));if(save())fill()}
+if(a==='toggle'&&l){l.on=!l.on;save()}
+if(a==='edit'&&l){fill(l);$('fTitle').scrollIntoView()}
+if(a==='del'&&l&&confirm('Delete this car and its bids?')){db.lots.splice(db.lots.indexOf(l),1);save();if(editing==id)fill()}
+render()}
+$('bidding').addEventListener('click',click);$('bdAdmin').addEventListener('click',click);
+load();render();
+var was=week().live;setInterval(function(){if(week().live!==was){was=!was;render()}},30000);
+})();
+</script>
         <section class="sec" id="sold">
             <div class="wrap">
                 <div class="sec-head">
@@ -1086,405 +975,5 @@
                 <path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.500 1.700 6.400L3 29l6.800-1.700c1.900 1 4 1.600 6.200 1.600 7.200 0 13-5.800 13-13S23.200 3 16 3zm0 23.600c-2 0-3.900-.5-5.600-1.500l-.4-.2-4 1 1.100-3.900-.3-.4C5.700 19.900 5.200 18 5.200 16 5.200 10 10 5.200 16 5.200S26.800 10 26.800 16 22 26.600 16 26.600zm5.900-7.900c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-1.900-.9-3.100-1.700-4.300-3.800-.3-.6.300-.500.9-1.700.1-.2 0-.4 0-.5-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.300-1.100 1-1.100 2.500s1.100 2.900 1.200 3.100c.2.200 2.200 3.300 5.300 4.600 2 .8 2.700.9 3.700.7.6-.1 1.900-.8 2.100-1.500.3-.7.3-1.400.2-1.500-.1-.2-.3-.2-.6-.4z"/>
             </svg>
         </a>
-    
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
-import { getMessaging, getToken, isSupported } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging.js";
-
-/* FIREBASE SETUP: replace these placeholders with your Firebase Web App config.
-   Also set the Web Push certificate key (VAPID_PUBLIC_KEY) below. */
-const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
-};
-const VAPID_PUBLIC_KEY = "YOUR_FIREBASE_WEB_PUSH_VAPID_PUBLIC_KEY";
-const firebaseReady = Object.values(firebaseConfig).every(v => v && !String(v).startsWith("YOUR_"));
-let db = null, messaging = null, firebaseAuth = null, firebaseAvailable = false;
-if (firebaseReady) {
-  try {
-    const app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-    if (await isSupported()) messaging = getMessaging(app);
-    firebaseAvailable = true;
-  } catch (e) { console.warn("Firebase initialization:", e); }
-}
-const cars = [{"id": "nissan-sunny-1987-sm-1120", "name": "Nissan Sunny Dx 1987", "start": 650000}, {"id": "toyota-corolla-2018-sm-1119", "name": "Toyota Corolla Gli 2018", "start": 4800000}, {"id": "toyota-corolla-2023-sm-1118", "name": "Toyota Corolla Grande X 2023", "start": 6800000}, {"id": "toyota-prado-1997-sm-1117", "name": "Toyota Prado TZ 1997", "start": 5900000}, {"id": "toyota-corolla-2004-sm-1116", "name": "Toyota Corolla XLi 2004", "start": 1900000}, {"id": "suzuki-wagon-r-2017-sm-1114", "name": "Suzuki Wagon R X 2017", "start": 2950000}, {"id": "honda-city-2024-sm-1113", "name": "Honda City 2024", "start": 4850000}, {"id": "honda-civic-2019-sm-1112", "name": "Honda Civic UG 2019", "start": 5100000}];
-const $ = id => document.getElementById(id);
-const modal = $("smBidModal"), form = $("smBidForm"), toast = $("smToast");
-let selectedCar = null;
-const storageKey = "saadiMotorsBidDemoV2";
-const getLocal = () => { try { return JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch { return {}; } };
-const setLocal = x => localStorage.setItem(storageKey, JSON.stringify(x));
-function money(n){return "PKR " + Number(n).toLocaleString("en-PK");}
-function showToast(msg){toast.textContent=msg;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),3200);}
-function renderLocal(){
- const data=getLocal();
- cars.forEach(c=>{
-  const bids=data[c.id]||[];
-  const high=bids.reduce((m,b)=>Math.max(m,b.amount),c.start);
-  const h=$("high-"+c.id), count=$("count-"+c.id);
-  if(h)h.textContent=money(high);
-  if(count)count.textContent=bids.length+" demo bid"+(bids.length===1?"":"s");
- });
-}
-function openBid(id){
- selectedCar=cars.find(c=>c.id===id); if(!selectedCar)return;
- const high=currentHigh(selectedCar);
- $("smModalCar").textContent=selectedCar.name+" • Current highest: "+money(high);
- $("smBidAmount").min=String(high+1000);
- $("smBidAmount").value=String(high+10000);
- $("smBidAmount").placeholder="Minimum "+money(high+1000);
- if($("smBidRange")) $("smBidRange").textContent="Your bid must be at least "+money(high+1000)+" (current high + 1,000).";
- $("smSendNotification").checked=false;
- $("smNotifyStatus").textContent="Notifications are off until you tick the box.";
- renderHistory(selectedCar.id);
- modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");
-}
-function renderHistory(carId){
- const body=$("smHistoryBody"); if(!body)return;
- const data=getLocal();
- const bids=(data[carId]||[]).slice().sort((a,b)=>b.amount-a.amount);
- if(!bids.length){body.innerHTML='<tr><td colspan="4">No bids yet. Be the first.</td></tr>';return;}
- body.innerHTML=bids.slice(0,8).map((b,i)=>`<tr><td>${i+1}</td><td>${escName(b.name)}</td><td><b>${money(b.amount)}</b></td><td>${fmtTime(b.createdAt)}</td></tr>`).join('');
-}
-function escName(n){const s=String(n||'Bidder').trim();return s.length<=3?s+'**':s.slice(0,3)+'**';}
-function fmtTime(iso){try{const d=new Date(iso);return isNaN(d)?'—':d.toLocaleString('en-PK',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});}catch{return '—';}}
-
-function closeBid(){modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");}
-function currentHigh(car){const bids=getLocal()[car.id]||[];return bids.reduce((m,b)=>Math.max(m,b.amount),car.start);}
-document.querySelectorAll("[data-open-bid]").forEach(b=>b.addEventListener("click",()=>openBid(b.dataset.openBid)));
-document.querySelectorAll("[data-close-bid]").forEach(b=>b.addEventListener("click",closeBid));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBid();});
-async function enablePush(){
- const status=$("smNotifyStatus");
- if(!("Notification" in window)){status.textContent="This browser does not support notifications.";return;}
- let permission=Notification.permission;
- if(permission==="default") permission=await Notification.requestPermission();
- if(permission!=="granted"){status.textContent="Notification permission was not granted. You can enable it in browser site settings.";return;}
- try {
-  new Notification("Saadi Motors notifications enabled",{body:"You will receive auction demo updates on this device.",icon:"https://saadimotors.pk/img/site/logo-icon.png"});
-  status.textContent="Notification sent to this device now.";
- } catch(e){status.textContent="Permission granted, but this page cannot display a notification here.";}
- if(firebaseAvailable && messaging && VAPID_PUBLIC_KEY && !VAPID_PUBLIC_KEY.startsWith("YOUR_")){
-  try{
-   const reg=await navigator.serviceWorker.register("./firebase-messaging-sw.js");
-   const token=await getToken(messaging,{vapidKey:VAPID_PUBLIC_KEY,serviceWorkerRegistration:reg});
-   if(token) await setDoc(doc(db,"notificationSubscriptions",encodeURIComponent(token)),{token,createdAt:serverTimestamp(),source:"saadi-motors-web"});
-   status.textContent="Immediate notification sent. This device is also registered for Firebase push updates.";
-  }catch(e){console.warn("FCM registration:",e);status.textContent="Immediate notification sent. Firebase push registration needs setup."; }
- } else if(!firebaseAvailable){status.textContent="Immediate notification sent on this device. Firebase cloud push is waiting for your project keys."; }
-}
-$("smSendNotification").addEventListener("change",e=>{if(e.target.checked)enablePush();else $("smNotifyStatus").textContent="Notifications turned off for this bid form.";});
-
-document.getElementById("smQuickAdds")?.addEventListener("click",e=>{
-  const btn=e.target.closest("[data-add]"); if(!btn||!selectedCar)return;
-  const add=Number(btn.dataset.add)||0;
-  const base=currentHigh(selectedCar);
-  $("smBidAmount").value=String(base+add);
-});
-
-form.addEventListener("submit",async e=>{
- e.preventDefault();if(!selectedCar)return;
- const name=$("smBidName").value.trim(),phone=$("smBidPhone").value.trim(),amount=Number($("smBidAmount").value);
- if(!name||!phone||!Number.isFinite(amount)||amount<=currentHigh(selectedCar)){showToast("Please enter a bid higher than the current highest bid.");return;}
- const bid={name,phone,amount,createdAt:new Date().toISOString(),demo:true};
- const data=getLocal();data[selectedCar.id]=data[selectedCar.id]||[];data[selectedCar.id].push(bid);setLocal(data);renderLocal();
- if(firebaseAvailable){
-  try{await addDoc(collection(db,"auctions",selectedCar.id,"bids"),{...bid,createdAt:serverTimestamp(),carName:selectedCar.name});}
-  catch(err){console.error("Firebase bid write failed:",err);showToast("Saved in this browser; Firebase write failed. Check Firestore rules.");}
- }
- renderHistory(selectedCar.id); if(adminSession) renderAdminAll(); closeBid(); form.reset(); showToast("Demo bid placed for "+selectedCar.name+". No real offer has been made.");
-});
-function connectLiveBids(){
- if(!firebaseAvailable)return;
- cars.forEach(car=>{
-  try{
-   const q=query(collection(db,"auctions",car.id,"bids"),orderBy("createdAt","asc"));
-   onSnapshot(q,snap=>{
-    const docs=snap.docs.map(d=>d.data());
-    const high=docs.reduce((m,b)=>Math.max(m,Number(b.amount)||0),car.start);
-    const h=$("high-"+car.id), count=$("count-"+car.id);
-    if(h)h.textContent=money(high);
-    if(count)count.textContent=docs.length+" bid"+(docs.length===1?"":"s");
-   },err=>console.warn("Live auction listener:",err));
-  }catch(e){console.warn(e);}
- });
-}
-renderLocal();connectLiveBids();
-document.querySelectorAll(".sm-countdown").forEach(el=>{
- const end=Date.now()+24*60*60*1000;
- const tick=()=>{let ms=Math.max(0,end-Date.now()),sec=Math.floor(ms/1000);el.textContent=[Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(n=>String(n).padStart(2,"0")).join(":");};
- tick();setInterval(tick,1000);
-});
-
-/* ========== ADMIN DASHBOARD ========== */
-const DEMO_ADMIN = { email: "admin@saadimotors.pk", password: "admin123" };
-let adminSession = false;
-if(sessionStorage.getItem("smAdminEmail")){ adminSession = true; }
-const adminEl = $("smAdmin");
-
-function openAdmin(){
-  if(!adminEl) return;
-  adminEl.classList.add("is-open");
-  adminEl.setAttribute("aria-hidden","false");
-  document.body.style.overflow = "hidden";
-  if(adminSession) showAdminDash(); else showAdminLogin();
-}
-function closeAdmin(){
-  if(!adminEl) return;
-  adminEl.classList.remove("is-open");
-  adminEl.setAttribute("aria-hidden","true");
-  document.body.style.overflow = "";
-}
-function showAdminLogin(){
-  $("smAdminLogin")?.classList.remove("sm-admin-hidden");
-  $("smAdminDash")?.classList.add("sm-admin-hidden");
-  $("smAdminUser").textContent = "";
-}
-function showAdminDash(){
-  $("smAdminLogin")?.classList.add("sm-admin-hidden");
-  $("smAdminDash")?.classList.remove("sm-admin-hidden");
-  $("smAdminUser").textContent = (sessionStorage.getItem("smAdminEmail") || "Administrator");
-  renderAdminAll();
-}
-function moneyAdmin(n){ return "PKR " + Number(n||0).toLocaleString("en-PK"); }
-function dateAdmin(v){
-  if(!v) return "—";
-  try{
-    const d = v.toDate ? v.toDate() : new Date(v);
-    return isNaN(d) ? "—" : d.toLocaleString("en-PK");
-  }catch{ return "—"; }
-}
-function collectAllBids(){
-  // Merge localStorage + any in-memory snapshot
-  const data = getLocal();
-  const list = [];
-  cars.forEach(c=>{
-    (data[c.id]||[]).forEach(b=>{
-      list.push({
-        carId: c.id,
-        carName: c.name,
-        name: b.name,
-        phone: b.phone,
-        amount: Number(b.amount)||0,
-        createdAt: b.createdAt
-      });
-    });
-  });
-  list.sort((a,b)=> new Date(b.createdAt||0) - new Date(a.createdAt||0));
-  return list;
-}
-function renderAdminBids(){
-  const body = $("smAdminBidsBody"); if(!body) return;
-  const bids = collectAllBids();
-  $("smStatBids").textContent = String(bids.length);
-  if(!bids.length){ body.innerHTML = '<tr><td colspan="5">No bids yet.</td></tr>'; return; }
-  body.innerHTML = bids.map(b=>`<tr>
-    <td>${escHtml(b.carName||b.carId)}</td>
-    <td>${escHtml(b.name)}</td>
-    <td>${escHtml(b.phone)}</td>
-    <td><b>${moneyAdmin(b.amount)}</b></td>
-    <td>${dateAdmin(b.createdAt)}</td>
-  </tr>`).join("");
-}
-function renderAdminUsers(){
-  const body = $("smAdminUsersBody"); if(!body) return;
-  const bids = collectAllBids();
-  const map = new Map();
-  bids.forEach(b=>{
-    const key = String(b.phone||"").trim() || String(b.name||"");
-    const x = map.get(key) || { name:b.name||"—", phone:b.phone||"—", count:0, last:null };
-    x.count++;
-    const dt = new Date(b.createdAt||0);
-    if(!x.last || dt > x.last) x.last = dt;
-    map.set(key, x);
-  });
-  const arr = [...map.values()].sort((a,b)=> b.count - a.count);
-  $("smStatUsers").textContent = String(arr.length);
-  if(!arr.length){ body.innerHTML = '<tr><td colspan="4">No bidders yet.</td></tr>'; return; }
-  body.innerHTML = arr.map(x=>`<tr>
-    <td>${escHtml(x.name)}</td>
-    <td>${escHtml(x.phone)}</td>
-    <td>${x.count}</td>
-    <td>${dateAdmin(x.last)}</td>
-  </tr>`).join("");
-}
-function renderAdminCars(){
-  const body = $("smAdminCarsBody"); if(!body) return;
-  const data = getLocal();
-  let globalHigh = 0;
-  body.innerHTML = cars.map(c=>{
-    const bids = data[c.id]||[];
-    const high = bids.reduce((m,b)=> Math.max(m, Number(b.amount)||0), c.start);
-    if(high > globalHigh) globalHigh = high;
-    return `<tr>
-      <td><b>${escHtml(c.name)}</b><br><small class="sm-admin-muted">${escHtml(c.id)}</small></td>
-      <td>${moneyAdmin(c.start)}</td>
-      <td><b>${moneyAdmin(high)}</b></td>
-      <td>${bids.length}</td>
-      <td>Demo live</td>
-    </tr>`;
-  }).join("");
-  $("smStatCars").textContent = String(cars.length);
-  $("smStatHigh").textContent = globalHigh ? moneyAdmin(globalHigh) : "—";
-}
-function renderAdminAll(){
-  renderAdminBids();
-  renderAdminUsers();
-  renderAdminCars();
-}
-function escHtml(v){
-  return String(v??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function adminTab(name){
-  document.querySelectorAll("[data-admin-tab]").forEach(b=> b.classList.toggle("active", b.dataset.adminTab===name));
-  ["bids","users","cars"].forEach(x=>{
-    const el = $("smTab"+x.charAt(0).toUpperCase()+x.slice(1));
-    if(el) el.classList.toggle("sm-admin-hidden", x!==name);
-  });
-}
-
-$("smOpenAdmin")?.addEventListener("click", e=>{ e.preventDefault(); openAdmin(); });
-$("smAdminClose")?.addEventListener("click", closeAdmin);
-$("smAdminLogout")?.addEventListener("click", ()=>{
-  adminSession = false;
-  sessionStorage.removeItem("smAdminEmail");
-  showAdminLogin();
-  $("smAdminLoginMsg").textContent = "Signed out.";
-});
-$("smAdminRefresh")?.addEventListener("click", ()=>{ renderAdminAll(); showToast("Admin data refreshed."); });
-$("smAdminClearLocal")?.addEventListener("click", ()=>{
-  if(!confirm("Clear all demo bids stored in this browser?")) return;
-  localStorage.removeItem(storageKey);
-  renderLocal();
-  renderAdminAll();
-  showToast("Local demo bids cleared.");
-});
-document.querySelectorAll("[data-admin-tab]").forEach(b=> b.addEventListener("click", ()=> adminTab(b.dataset.adminTab)));
-
-$("smAdminLoginBtn")?.addEventListener("click", async ()=>{
-  const email = ($("smAdminEmail").value||"").trim().toLowerCase();
-  const pass = $("smAdminPassword").value||"";
-  const msg = $("smAdminLoginMsg");
-  msg.textContent = "Signing in…";
-
-  // Offline demo credentials always work
-  if(email === DEMO_ADMIN.email && pass === DEMO_ADMIN.password){
-    adminSession = true;
-    sessionStorage.setItem("smAdminEmail", email);
-    showAdminDash();
-    msg.textContent = "";
-    return;
-  }
-
-  // Optional Firebase Auth (same project as public page)
-  if(firebaseAvailable && typeof signInWithEmailAndPassword === "function"){
-    try{
-      // dynamically import auth if not already present — fall back message
-      msg.textContent = "Firebase Auth is available only when you add Auth imports and admin claim. Use demo login for now, or open admin.html.";
-    }catch(e){
-      msg.textContent = e.message || "Login failed.";
-    }
-    return;
-  }
-
-  msg.textContent = "Wrong email or password. Use admin@saadimotors.pk / admin123 for demo.";
-});
-
-// Keep admin tables in sync when a new bid is placed
-const _origRenderLocal = typeof renderLocal === "function" ? renderLocal : null;
-
-</script>
-
-<!-- ADMIN PANEL -->
-<div class="sm-admin" id="smAdmin" aria-hidden="true">
-  <div class="sm-admin-top">
-    <div>
-      <h1>SAADI MOTORS · ADMIN</h1>
-      <div style="color:#cbd5e1;font-size:13px">Auction & bidding dashboard</div>
-    </div>
-    <div class="sm-admin-actions">
-      <span id="smAdminUser" class="sm-admin-muted" style="color:#cbd5e1;align-self:center"></span>
-      <button type="button" class="sm-admin-btn secondary" id="smAdminLogout">Sign out</button>
-      <button type="button" class="sm-admin-btn secondary" id="smAdminClose">Close</button>
-    </div>
-  </div>
-
-  <div class="sm-admin-wrap">
-    <!-- Login -->
-    <section class="sm-admin-panel sm-admin-login" id="smAdminLogin">
-      <h2>Admin sign in</h2>
-      <p class="sm-admin-muted">View all bids, bidders and auction cars. Demo credentials work offline; Firebase Auth is used when configured.</p>
-      <div class="sm-admin-field"><label>Email</label><input id="smAdminEmail" type="email" autocomplete="username" placeholder="admin@saadimotors.pk" value="admin@saadimotors.pk"></div>
-      <div class="sm-admin-field"><label>Password</label><input id="smAdminPassword" type="password" autocomplete="current-password" placeholder="••••••••"></div>
-      <button type="button" class="sm-admin-btn gold" id="smAdminLoginBtn" style="width:100%">Sign in</button>
-      <p class="sm-admin-msg" id="smAdminLoginMsg"></p>
-      <div class="sm-admin-notice"><b>Demo login (offline):</b> admin@saadimotors.pk / admin123<br>When Firebase is configured, use an account with the <b>admin</b> custom claim (same as your admin.html).</div>
-    </section>
-
-    <!-- Dashboard -->
-    <section id="smAdminDash" class="sm-admin-hidden">
-      <div class="sm-admin-grid">
-        <div class="sm-admin-stat"><span>Auction cars</span><strong id="smStatCars">0</strong></div>
-        <div class="sm-admin-stat"><span>Total bids</span><strong id="smStatBids">0</strong></div>
-        <div class="sm-admin-stat"><span>Unique bidders</span><strong id="smStatUsers">0</strong></div>
-        <div class="sm-admin-stat"><span>Highest bid</span><strong id="smStatHigh">—</strong></div>
-      </div>
-
-      <div class="sm-admin-panel">
-        <div class="sm-admin-tabs">
-          <button type="button" class="active" data-admin-tab="bids">Bids & activity</button>
-          <button type="button" data-admin-tab="users">Bidders</button>
-          <button type="button" data-admin-tab="cars">Cars</button>
-        </div>
-      </div>
-
-      <section class="sm-admin-panel" id="smTabBids">
-        <h2 style="margin:0 0 6px;font-size:18px">All bids</h2>
-        <p class="sm-admin-muted">Live feed from this browser (and Firebase when connected).</p>
-        <div class="sm-admin-table-wrap">
-          <table class="sm-admin-table">
-            <thead><tr><th>Car</th><th>Bidder</th><th>Phone / WhatsApp</th><th>Bid amount</th><th>Submitted</th></tr></thead>
-            <tbody id="smAdminBidsBody"><tr><td colspan="5">No bids yet.</td></tr></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="sm-admin-panel sm-admin-hidden" id="smTabUsers">
-        <h2 style="margin:0 0 6px;font-size:18px">Bidders</h2>
-        <p class="sm-admin-muted">Unique contacts derived from submitted bids.</p>
-        <div class="sm-admin-table-wrap">
-          <table class="sm-admin-table">
-            <thead><tr><th>Name</th><th>Phone / WhatsApp</th><th>Total bids</th><th>Latest activity</th></tr></thead>
-            <tbody id="smAdminUsersBody"><tr><td colspan="4">No bidders yet.</td></tr></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="sm-admin-panel sm-admin-hidden" id="smTabCars">
-        <h2 style="margin:0 0 6px;font-size:18px">Auction cars</h2>
-        <p class="sm-admin-muted">Current high bid and activity per car.</p>
-        <div class="sm-admin-table-wrap">
-          <table class="sm-admin-table">
-            <thead><tr><th>Vehicle</th><th>Starting</th><th>Current high</th><th>Bids</th><th>Status</th></tr></thead>
-            <tbody id="smAdminCarsBody"><tr><td colspan="5">Loading…</td></tr></tbody>
-          </table>
-        </div>
-      </section>
-
-      <div class="sm-admin-actions" style="margin-top:8px">
-        <button type="button" class="sm-admin-btn secondary" id="smAdminRefresh">Refresh data</button>
-        <button type="button" class="sm-admin-btn danger" id="smAdminClearLocal">Clear local demo bids</button>
-      </div>
-    </section>
-  </div>
-</div>
-
-</body>
+    </body>
 </html>
