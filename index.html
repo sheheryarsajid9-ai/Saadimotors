@@ -583,98 +583,606 @@
                 </div>
             </div>
         </section>
-        <section class="sec" id="bidding">
-<div class="wrap">
-<div class="sec-head"><div><h2>Weekly bidding</h2><p id="bdStatus"></p></div><button type="button" class="bd-b line" id="bdAdminBtn">Admin</button></div>
-<div class="bd-grid" id="bdPublic"></div>
-</div>
-</section>
-<div id="bdAdmin" hidden>
-<header><b>Saadi Motors bidding dashboard</b><button type="button" class="bd-b" data-act="close">Close</button></header>
-<main>
-<div class="bd-stats" id="bdStats"></div>
-<div class="bd-panel"><h3>Weekly schedule (Pakistan time)</h3><div class="bd-row">
-<label>Opens on<select id="sDay"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></label>
-<label>At<input type="time" id="sTime"></label><label>Runs for (hours)<input type="number" id="sHours" min="1" max="168"></label>
-<button type="button" class="bd-b" data-act="sched">Save schedule</button></div></div>
-<div class="bd-panel"><h3 id="fTitle">Add a car</h3><div class="bd-row">
-<label>Pick from your showroom<select id="fPick"></select></label><label>Car name<input id="fName"></label>
-<label>Starting bid (PKR)<input type="number" id="fStart" min="1"></label><label>Asking price (PKR)<input type="number" id="fAsk" min="1"></label>
-<label>Minimum raise (PKR)<input type="number" id="fStep" min="1" value="10000"></label><label>Pictures<input type="file" id="fPics" accept="image/*" multiple></label></div>
-<label>Description<textarea id="fDesc" rows="3"></textarea></label>
-<div class="bd-thumbs" id="fThumbs"></div>
-<label class="bd-check"><input type="checkbox" id="fVer"> Saadi Motors Verified badge</label>
-<label class="bd-check"><input type="checkbox" id="fOn" checked> Show in bidding list</label>
-<button type="button" class="bd-b" data-act="save">Save car</button> <button type="button" class="bd-b line" data-act="reset">Clear form</button></div>
-<div class="bd-panel"><h3>Cars and bids</h3><div id="bdList"></div></div>
-</main>
-</div>
-<style>
-#bidding .bd-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-.bd-card{border:1px solid #d9dde3;border-radius:14px;overflow:hidden;background:#fff;color:#14181f}
-.bd-card>div{padding:14px}.bd-card .main{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.bd-ver{display:inline-block;background:#0b6b4f;color:#fff;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700}
-.bd-bar{height:8px;background:#e6e9ee;border-radius:9px;margin:8px 0}.bd-bar i{display:block;height:100%;background:#0b6b4f;border-radius:9px}
-.bd-b{background:#14181f;color:#fff;border:1px solid #14181f;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}
-.bd-b.line{background:#fff;color:#14181f}.bd-b:disabled{opacity:.45;cursor:default}
-#bidding input,#bdAdmin input,#bdAdmin select,#bdAdmin textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #c5cad3;border-radius:8px;font:inherit;background:#fff;color:#14181f;margin:4px 0 8px}
-#bdAdmin{position:fixed;inset:0;z-index:99999;background:#f1f3f6;color:#14181f;overflow:auto}
-#bdAdmin[hidden]{display:none}
-#bdAdmin header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#14181f;color:#fff}
-#bdAdmin main{max-width:1000px;margin:auto;padding:20px}
-.bd-panel,.bd-stats>div{background:#fff;border:1px solid #d9dde3;border-radius:12px;padding:16px;margin-bottom:16px}
-.bd-stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.bd-stats b{display:block;font-size:26px}
-.bd-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:end}
-#bdAdmin .bd-check{display:block;margin-bottom:10px}#bdAdmin .bd-check input{width:auto}
-.bd-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.bd-thumbs img{width:72px;height:54px;object-fit:cover;border-radius:6px;cursor:pointer}
-.bd-item{border-top:1px solid #e6e9ee;padding:12px 0}
-</style>
-<script>
-(function(){
-var $=function(id){return document.getElementById(id)},KEY='saadiBid',db={day:0,time:'10:00',hours:48,pin:'',lots:[]},editing=null,pics=[],authed=false;
-function load(){try{Object.assign(db,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert('Browser storage is full or blocked. Use fewer pictures.');load();return false}}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
-function rs(n){return'PKR '+Number(n).toLocaleString('en-PK')}
-function week(){var off=18e6,n=new Date(Date.now()+off),t=db.time.split(':'),s=new Date(n);s.setUTCHours(+t[0],+t[1],0,0);s.setUTCDate(s.getUTCDate()-((n.getUTCDay()-db.day+7)%7));if(s>n)s.setUTCDate(s.getUTCDate()-7);var a=s-off,end=a+db.hours*36e5,live=Date.now()<end;return{id:a,live:live,when:live?end:a+6048e5}}
-function top(l){var w=week().id;return l.bids.filter(function(b){return b.w===w}).sort(function(a,b){return b.a-a.a})[0]}
-function next(l){var t=top(l);return t?Math.min(t.a+l.step,l.ask):l.start}
-function badge(l){return l.ver?'<span class="bd-ver">✓ Saadi Motors Verified</span>':''}
-function render(){
-var w=week(),d=new Date(w.when).toLocaleString('en-PK',{timeZone:'Asia/Karachi',weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-$('bdStatus').textContent=(w.live?'Bidding is live. Closes ':'Bidding is closed. Opens ')+d+'.';
-var on=db.lots.filter(function(l){return l.on});
-$('bdPublic').innerHTML=on.map(function(l){var t=top(l),done=t&&t.a>=l.ask,open=w.live&&!done;return'<article class="bd-card">'+(l.pics[0]?'<img class="main" src="'+esc(l.pics[0])+'" alt="'+esc(l.name)+'">':'')+'<div>'+badge(l)+'<h3>'+esc(l.name)+'</h3><p>'+esc(l.desc)+'</p><div class="bd-thumbs">'+l.pics.slice(1).map(function(p){return'<img data-act="view" src="'+esc(p)+'" alt="">'}).join('')+'</div><p>Starts at '+rs(l.start)+'<br>Asking '+rs(l.ask)+'<br><b>'+(t?'Highest bid '+rs(t.a):'No bids yet')+'</b></p><div class="bd-bar"><i style="width:'+(t?Math.min(100,t.a/l.ask*100):0)+'%"></i></div>'+(open?'<input placeholder="Your name" aria-label="Your name" id="n'+l.id+'"><input type="tel" placeholder="Phone number" aria-label="Phone number" id="p'+l.id+'"><input type="number" aria-label="Your bid" id="a'+l.id+'" value="'+next(l)+'">':'')+'<button type="button" class="bd-b" data-act="bid" data-id="'+l.id+'"'+(open?'':' disabled')+'>'+(done?'Asking price reached':w.live?'Place bid':'Bidding closed')+'</button></div></article>'}).join('')||'<p>No cars are listed for bidding yet.</p>';
-if(!authed)return;
-$('bdStats').innerHTML=[['Cars saved',db.lots.length],['In bidding list',on.length],['Bids this week',db.lots.reduce(function(s,l){return s+l.bids.filter(function(b){return b.w===w.id}).length},0)],['Status',w.live?'Live':'Closed']].map(function(x){return'<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('');
-$('bdList').innerHTML=db.lots.map(function(l){var k=' data-id="'+l.id+'"';return'<div class="bd-item"><b>'+esc(l.name)+'</b> '+badge(l)+'<br>'+(l.on?'In bidding list':'Removed from list')+', start '+rs(l.start)+', asking '+rs(l.ask)+'<br><button type="button" class="bd-b" data-act="toggle"'+k+'>'+(l.on?'Remove from bidding':'Add to bidding')+'</button> <button type="button" class="bd-b line" data-act="edit"'+k+'>Edit</button> <button type="button" class="bd-b line" data-act="del"'+k+'>Delete</button><details><summary>Bids ('+l.bids.length+')</summary>'+l.bids.slice().reverse().map(function(b){return'<div>'+rs(b.a)+', '+esc(b.n)+', '+esc(b.p)+', '+new Date(b.t).toLocaleDateString('en-PK')+'</div>'}).join('')+'</details></div>'}).join('')||'<p>Add your first car with the form above.</p>';
-}
-var stock=[].map.call(document.querySelectorAll('li.rowc'),function(r){var p=r.getAttribute('data-price')||'',i=r.querySelector('img');return{name:r.querySelector('h3').textContent.trim(),ask:Math.round(parseFloat(p.replace(/[^0-9.]/g,''))*(/crore/i.test(p)?1e7:/lakh/i.test(p)?1e5:1))||'',img:i?i.src:''}});
-$('fPick').innerHTML='<option value="">Other car</option>'+stock.map(function(s,i){return'<option value="'+i+'">'+esc(s.name)+'</option>'}).join('');
-$('fPick').onchange=function(){var s=stock[this.value];if(!s||this.value==='')return;$('fName').value=s.name;$('fAsk').value=s.ask;pics=s.img?[s.img]:[];thumbs()};
-function thumbs(){$('fThumbs').innerHTML=pics.map(function(p,i){return'<img src="'+esc(p)+'" data-act="unpic" data-id="'+i+'" title="Click to remove" alt="Remove picture">'}).join('')}
-$('fPics').onchange=function(){[].forEach.call(this.files,function(f){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,900/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pics.push(c.toDataURL('image/jpeg',.7));URL.revokeObjectURL(u);thumbs()};im.src=u});this.value=''};
-function fill(l){editing=l?l.id:null;$('fTitle').textContent=l?'Edit car':'Add a car';[['fName','name'],['fStart','start'],['fAsk','ask'],['fDesc','desc']].forEach(function(f){$(f[0]).value=l?l[f[1]]:''});$('fStep').value=l?l.step:10000;$('fVer').checked=!!(l&&l.ver);$('fOn').checked=l?l.on:true;$('fPick').value='';pics=l?l.pics.slice():[];thumbs()}
-function openAdmin(){load();if(!db.pin){var n=prompt('Set an admin PIN');if(!n)return;db.pin=n;save()}else if(prompt('Admin PIN')!==db.pin)return;authed=true;$('sDay').value=db.day;$('sTime').value=db.time;$('sHours').value=db.hours;$('bdAdmin').hidden=false;document.documentElement.style.overflow='hidden';render()}
-$('bdAdminBtn').onclick=openAdmin;
-function click(e){var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,id=el.dataset.id;
-if(a==='view'){var m=el.closest('article').querySelector('.main'),s=m.src;m.src=el.src;el.src=s;return}
-if(a==='unpic'){pics.splice(id,1);thumbs();return}
-if(a==='close'){authed=false;$('bdAdmin').hidden=true;document.documentElement.style.overflow='';return}
-if(a==='reset'){fill();return}
-load();var l=db.lots.find(function(x){return x.id==(a==='save'?editing:id)});
-if(a==='bid'){var n=$('n'+id).value.trim(),p=$('p'+id).value.trim(),v=Number($('a'+id).value);if(!l||!l.on||!week().live)return render();if(!n||p.replace(/\D/g,'').length<10)return alert('Enter your name and a valid phone number.');if(v<next(l)||v>l.ask)return alert('Bid between '+rs(next(l))+' and '+rs(l.ask)+'.');l.bids.push({n:n,p:p,a:v,w:week().id,t:Date.now()});if(save())alert('Your bid is placed.')}
-if(a==='sched'){db.day=+$('sDay').value;db.time=$('sTime').value||'10:00';db.hours=Math.min(168,Math.max(1,+$('sHours').value||48));if(save())alert('Schedule saved.')}
-if(a==='save'){var o={name:$('fName').value.trim(),start:+$('fStart').value,ask:+$('fAsk').value,step:+$('fStep').value||10000,desc:$('fDesc').value.trim(),ver:$('fVer').checked,on:$('fOn').checked,pics:pics.slice()};if(!o.name||!(o.start>0)||!(o.ask>=o.start))return alert('Enter a name, a starting bid and an asking price that is not lower than the starting bid.');if(l)Object.assign(l,o);else db.lots.push(Object.assign(o,{id:Date.now(),bids:[]}));if(save())fill()}
-if(a==='toggle'&&l){l.on=!l.on;save()}
-if(a==='edit'&&l){fill(l);$('fTitle').scrollIntoView()}
-if(a==='del'&&l&&confirm('Delete this car and its bids?')){db.lots.splice(db.lots.indexOf(l),1);save();if(editing==id)fill()}
-render()}
-$('bidding').addEventListener('click',click);$('bdAdmin').addEventListener('click',click);
-load();render();
-var was=week().live;setInterval(function(){if(week().live!==was){was=!was;render()}},30000);
-})();
-</script>
+                <section class="sec" id="bidding">
+          <div class="wrap">
+            <div class="sec-head" style="flex-wrap:wrap;gap:16px">
+              <div>
+                <div class="smp-badge-live"><i></i> Live car auctions</div>
+                <h2>Live Bidding Portal</h2>
+                <p>Bid on verified cars at Saadi Motors. Sign in with Google or phone number and complete a quick selfie verification before placing your first bid.</p>
+              </div>
+              <div class="smp-header-actions" id="smpPortalAuth">
+                <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpOpenOverlay('login')">Log in</button>
+                <button type="button" class="smp-btn smp-btn-accent smp-btn-sm" onclick="smpOpenOverlay('login')">Start bidding</button>
+                <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpOpenOverlay('mybids')">My Bids</button>
+                <button type="button" class="smp-btn smp-btn-sign smp-btn-sm" onclick="smpOpenOverlay('admin-login')">Admin</button>
+              </div>
+            </div>
+            <div class="smp-lot-grid" id="smpAuctionGrid"></div>
+          </div>
+        </section>
+
+        <!-- Portal Overlays (Scoped so site.css is unaffected) -->
+        <div class="smp-overlay" id="smp-overlay-login" hidden>
+          <div class="smp-modal">
+            <button type="button" class="smp-close" onclick="smpCloseAll()" aria-label="Close">&times;</button>
+            <div class="smp-auth-wrap">
+              <h2>Welcome to Saadi Motors Bidding</h2>
+              <p class="smp-sub">Log in or create an account to place verified bids.</p>
+              <button type="button" class="smp-google-btn" onclick="smpMockGoogleLogin()">
+                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Continue with Google
+              </button>
+              <div class="smp-divider">or use phone number</div>
+              <div class="smp-form-group">
+                <label>Full name</label>
+                <input type="text" id="smpRegName" placeholder="Your full name" maxlength="60">
+              </div>
+              <div class="smp-form-group">
+                <label>WhatsApp / Phone number</label>
+                <input type="tel" id="smpRegPhone" placeholder="03XX XXXXXXX" inputmode="tel">
+              </div>
+              <button type="button" class="smp-btn smp-btn-accent" style="width:100%" onclick="smpRegisterWithPhone()">Continue</button>
+              <p style="text-align:center;margin-top:20px;font-size:13px;color:#56606D">
+                Admin? <a href="#" onclick="smpOpenOverlay('admin-login');return false" style="color:#CF3A18;font-weight:600">Admin login</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="smp-overlay" id="smp-overlay-selfie" hidden>
+          <div class="smp-modal">
+            <button type="button" class="smp-close" onclick="smpCloseAll()" aria-label="Close">&times;</button>
+            <div class="smp-selfie-box">
+              <h2>Verify your identity</h2>
+              <p style="color:#56606D;margin-bottom:8px">Take a clear selfie so we can confirm real bidders and prevent false bids. Your photo is used only for verification.</p>
+              <div class="smp-video-wrap" id="smpVideoWrap">
+                <video id="smpSelfieVideo" autoplay playsinline muted></video>
+                <canvas id="smpSelfieCanvas" style="display:none"></canvas>
+                <div class="smp-cam-overlay"></div>
+              </div>
+              <img id="smpSelfiePreview" class="smp-selfie-preview" style="display:none" alt="Your selfie">
+              <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+                <button type="button" class="smp-btn smp-btn-line" id="smpBtnStartCam" onclick="smpStartCamera()">Start camera</button>
+                <button type="button" class="smp-btn smp-btn-accent" id="smpBtnCapture" onclick="smpCaptureSelfie()" disabled>Capture selfie</button>
+                <button type="button" class="smp-btn smp-btn-success" id="smpBtnConfirmSelfie" onclick="smpConfirmSelfie()" style="display:none">Confirm &amp; continue</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="smp-overlay" id="smp-overlay-bid" hidden>
+          <div class="smp-modal smp-modal-lg">
+            <button type="button" class="smp-close" onclick="smpCloseAll()" aria-label="Close">&times;</button>
+            <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpCloseAll()" style="margin-bottom:18px">&larr; Back to auctions</button>
+            <div class="smp-bid-detail" id="smpBidDetail"></div>
+          </div>
+        </div>
+
+        <div class="smp-overlay" id="smp-overlay-mybids" hidden>
+          <div class="smp-modal smp-modal-lg">
+            <button type="button" class="smp-close" onclick="smpCloseAll()" aria-label="Close">&times;</button>
+            <h2 style="margin-bottom:6px">My bids</h2>
+            <p class="smp-sub">Cars you have placed bids on.</p>
+            <div id="smpMyBidsList"></div>
+          </div>
+        </div>
+
+        <div class="smp-overlay" id="smp-overlay-admin-login" hidden>
+          <div class="smp-modal">
+            <button type="button" class="smp-close" onclick="smpCloseAll()" aria-label="Close">&times;</button>
+            <div class="smp-auth-wrap">
+              <h2>Admin portal</h2>
+              <p class="smp-sub">Saadi Motors staff only.</p>
+              <div class="smp-form-group"><label>Username</label><input type="text" id="smpAdminUser" value="admin"></div>
+              <div class="smp-form-group"><label>Password</label><input type="password" id="smpAdminPass" value="saadi2026"></div>
+              <button type="button" class="smp-btn smp-btn-sign" style="width:100%" onclick="smpAdminLogin()">Log in to dashboard</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="smp-overlay smp-overlay-full" id="smp-overlay-admin" hidden>
+          <div class="smp-admin-shell">
+            <div class="smp-dash">
+              <aside class="smp-sidebar">
+                <h3>Admin Portal</h3>
+                <nav>
+                  <a href="#" class="active" data-panel="overview" onclick="smpShowPanel('overview');return false">Overview</a>
+                  <a href="#" data-panel="cars" onclick="smpShowPanel('cars');return false">Manage auctions</a>
+                  <a href="#" data-panel="add" onclick="smpShowPanel('add');return false">Add car to bidding</a>
+                  <a href="#" data-panel="bids" onclick="smpShowPanel('bids');return false">All bids</a>
+                </nav>
+                <button type="button" class="smp-btn smp-btn-line smp-btn-sm" style="width:100%;margin-top:20px" onclick="smpCloseAll()">Back to website</button>
+                <button type="button" class="smp-btn smp-btn-danger smp-btn-sm" style="width:100%;margin-top:8px" onclick="smpAdminLogout()">Log out</button>
+              </aside>
+              <div>
+                <div class="smp-panel" id="smp-panel-overview">
+                  <h2>Dashboard</h2>
+                  <p class="smp-sub">Saadi Motors &middot; Kamra Road, Attock</p>
+                  <div class="smp-stats" id="smpAdminStats"></div>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap">
+                    <button type="button" class="smp-btn smp-btn-accent smp-btn-sm" onclick="smpShowPanel('add')">+ Add car to auction</button>
+                    <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpShowPanel('cars')">Manage live auctions</button>
+                  </div>
+                </div>
+
+                <div class="smp-panel" id="smp-panel-cars" style="display:none">
+                  <h2>Manage auctions</h2>
+                  <p class="smp-sub">Start, stop, and remove auctions.</p>
+                  <div class="smp-table-wrap">
+                    <table>
+                      <thead><tr><th>Car</th><th>Status</th><th>Current / Range</th><th>Ends</th><th>Actions</th></tr></thead>
+                      <tbody id="smpAdminCarsTable"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="smp-panel" id="smp-panel-add" style="display:none">
+                  <h2>Add car to bidding</h2>
+                  <p class="smp-sub">Fill details, upload photos, and set the auction rules.</p>
+                  <div class="smp-add-grid">
+                    <div class="smp-form-group"><label>Car name / title</label><input type="text" id="smpCarTitle" placeholder="e.g. Toyota Corolla Gli 2018"></div>
+                    <div class="smp-form-group">
+                      <label>Body type</label>
+                      <select id="smpCarBody">
+                        <option>Sedan</option><option>Hatchback</option><option>Jeep</option><option>SUV</option>
+                        <option>Compact SUV</option><option>Pickup</option><option>Van</option>
+                      </select>
+                    </div>
+                    <div class="smp-form-group"><label>Year</label><input type="number" id="smpCarYear" placeholder="2018"></div>
+                    <div class="smp-form-group"><label>Mileage (km)</label><input type="text" id="smpCarMileage" placeholder="107,000"></div>
+                    <div class="smp-form-group"><label>Minimum bid (lakh)</label><input type="number" id="smpCarMin" step="0.1" placeholder="40"></div>
+                    <div class="smp-form-group"><label>Maximum bid / reserve (lakh)</label><input type="number" id="smpCarMax" step="0.1" placeholder="55"></div>
+                    <div class="smp-form-group">
+                      <label>Bidding duration</label>
+                      <select id="smpCarDuration">
+                        <option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option>
+                        <option value="48">48 hours</option><option value="72">3 days</option><option value="168">7 days</option>
+                      </select>
+                    </div>
+                    <div class="smp-form-group">
+                      <label>Upload car pictures</label>
+                      <div class="smp-upload-box">
+                        <input type="file" id="smpCarImagesInput" accept="image/*" multiple onchange="smpHandleCarImageUpload(event)">
+                        <div class="smp-upload-thumbs" id="smpCarUploadThumbs"></div>
+                      </div>
+                    </div>
+                    <div class="smp-form-group" style="grid-column:1/-1">
+                      <label>Description / details</label>
+                      <textarea id="smpCarDesc" placeholder="Condition, features, import year, etc."></textarea>
+                    </div>
+                  </div>
+                  <div class="smp-modal-actions">
+                    <button type="button" class="smp-btn smp-btn-line" onclick="smpShowPanel('cars')">Cancel</button>
+                    <button type="button" class="smp-btn smp-btn-accent" onclick="smpAddCarAuction()">Add &amp; open for bidding</button>
+                  </div>
+                </div>
+
+                <div class="smp-panel" id="smp-panel-bids" style="display:none">
+                  <h2>All bids</h2>
+                  <p class="smp-sub">Recent bids across all auctions.</p>
+                  <div class="smp-table-wrap">
+                    <table>
+                      <thead><tr><th>Time</th><th>Bidder</th><th>Car</th><th>Amount</th><th>Verified</th></tr></thead>
+                      <tbody id="smpAdminBidsTable"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="smp-toast" id="smpToast"></div>
+
+        <style>
+          #bidding, .smp-overlay {
+            --smp-bg:#FFFFFF; --smp-surface:#F2F4F7; --smp-surface2:#E4E8EE; --smp-ink:#14171C; --smp-muted:#56606D;
+            --smp-accent:#FF5631; --smp-sign:#1C3F94; --smp-hair:#CFD5DD; --smp-chip:#333B46;
+            --smp-slip-bg:#14171C; --smp-slip-ink:#FFFFFF; --smp-success:#0E9F6E; --smp-danger:#E02424;
+          }
+          .smp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease}
+          .smp-btn:active{transform:scale(.97)}
+          .smp-btn-accent{background:var(--smp-accent);color:#14100E}
+          .smp-btn-accent:hover{background:#FF7556}
+          .smp-btn-line{background:transparent;color:var(--smp-ink);border:1.5px solid var(--smp-muted)}
+          .smp-btn-line:hover{border-color:var(--smp-ink)}
+          .smp-btn-sign{background:var(--smp-sign);color:#fff}
+          .smp-btn-sign:hover{background:#16337a}
+          .smp-btn-danger{background:var(--smp-danger);color:#fff}
+          .smp-btn-success{background:var(--smp-success);color:#fff}
+          .smp-btn-sm{height:38px;padding:0 16px;font-size:14px}
+          .smp-btn:disabled{opacity:.55;cursor:not-allowed}
+
+          .smp-header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+          .smp-user-chip{display:inline-flex;align-items:center;gap:8px;background:var(--smp-surface);padding:5px 12px 5px 6px;border-radius:999px;font-size:14px;font-weight:600;color:var(--smp-ink)}
+          .smp-user-chip img,.smp-user-chip .smp-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--smp-surface2)}
+          .smp-user-chip .smp-avatar{display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--smp-muted)}
+
+          .smp-badge-live{display:inline-flex;align-items:center;gap:8px;background:#FF5631;color:#14100E;font-weight:700;font-size:12px;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+          .smp-badge-live i{width:8px;height:8px;background:#14100E;border-radius:50%;animation:smpPulse 1.4s infinite}
+          @keyframes smpPulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+          .smp-lot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+          .smp-ccard{background:var(--smp-surface);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer;color:var(--smp-ink)}
+          .smp-ccard:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(20,23,28,.45)}
+          .smp-ccard .smp-ph{position:relative;aspect-ratio:16/10;background:var(--smp-surface2);overflow:hidden}
+          .smp-ccard .smp-ph img{width:100%;height:100%;object-fit:cover;display:block}
+          .smp-ccard .smp-tag{position:absolute;left:12px;top:12px;background:var(--smp-accent);color:#14100E;font-weight:700;font-size:12px;padding:5px 10px;border-radius:999px}
+          .smp-ccard .smp-tag.live{background:var(--smp-success);color:#fff}
+          .smp-ccard .smp-tag.ended{background:var(--smp-muted);color:#fff}
+          .smp-ccard .smp-slip{position:absolute;right:12px;bottom:12px;background:var(--smp-slip-bg);color:var(--smp-slip-ink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:6px;transform:rotate(-2deg)}
+          .smp-ccard .smp-in{padding:18px 18px 20px}
+          .smp-ccard h3{font-size:18px;margin:0 0 6px}
+          .smp-ccard .smp-spec{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+          .smp-ccard .smp-spec span{background:var(--smp-surface2);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500;color:var(--smp-chip)}
+          .smp-ccard .smp-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--smp-muted);margin-bottom:14px}
+          .smp-ccard .smp-timer{font-weight:700;color:var(--smp-accent)}
+
+          .smp-overlay{position:fixed;inset:0;z-index:99990;background:rgba(20,23,28,.65);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+          .smp-overlay[hidden]{display:none}
+          .smp-overlay-full{padding:0;background:#F1F3F6;align-items:stretch;justify-content:flex-start}
+          .smp-modal{position:relative;background:#fff;color:#14171C;border-radius:24px;padding:32px;max-width:480px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 24px 48px -16px rgba(0,0,0,.4)}
+          .smp-modal-lg{max-width:960px}
+          .smp-close{position:absolute;right:18px;top:16px;background:var(--smp-surface);border:0;width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:var(--smp-ink)}
+
+          .smp-auth-wrap h2{margin:0 0 8px;font-size:26px}
+          .smp-sub{color:var(--smp-muted);margin:0 0 22px;font-size:15px}
+          .smp-form-group{margin-bottom:14px}
+          .smp-form-group label{display:block;font-size:13px;font-weight:600;color:var(--smp-muted);margin-bottom:6px}
+          .smp-form-group input[type="text"],
+          .smp-form-group input[type="tel"],
+          .smp-form-group input[type="number"],
+          .smp-form-group input[type="password"],
+          .smp-form-group select,
+          .smp-overlay textarea{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--smp-hair);background:#fff;font:inherit;font-weight:500;padding:0 14px;color:#14171C;box-sizing:border-box}
+          .smp-overlay textarea{height:96px;padding:12px 14px;resize:vertical}
+          .smp-divider{display:flex;align-items:center;gap:14px;margin:20px 0;color:var(--smp-muted);font-size:13px}
+          .smp-divider::before,.smp-divider::after{content:"";flex:1;height:1px;background:var(--smp-hair)}
+          .smp-google-btn{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--smp-hair);background:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;cursor:pointer;color:#14171C;font-family:inherit;font-size:15px}
+          .smp-google-btn:hover{background:var(--smp-surface)}
+          .smp-google-btn svg{width:20px;height:20px}
+
+          .smp-selfie-box{text-align:center}
+          .smp-video-wrap{position:relative;width:100%;aspect-ratio:4/3;background:#000;border-radius:16px;overflow:hidden;margin:16px 0}
+          .smp-video-wrap video,.smp-video-wrap canvas{width:100%;height:100%;object-fit:cover}
+          .smp-cam-overlay{position:absolute;inset:0;border:3px dashed rgba(255,255,255,.5);border-radius:50%;width:60%;height:80%;margin:auto;pointer-events:none}
+          .smp-selfie-preview{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--smp-accent);margin:12px auto;display:block}
+
+          .smp-bid-detail{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+          .smp-bid-gallery{border-radius:20px;overflow:hidden;background:var(--smp-surface);aspect-ratio:16/10}
+          .smp-bid-gallery img{width:100%;height:100%;object-fit:cover;display:block}
+          .smp-thumb-strip{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+          .smp-thumb-strip img{width:76px;height:52px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}
+          .smp-thumb-strip img.active{border-color:var(--smp-accent)}
+          .smp-price-box{background:var(--smp-surface);border-radius:16px;padding:20px;margin-bottom:18px}
+          .smp-current{font-size:30px;font-weight:700;color:var(--smp-accent)}
+          .smp-range{font-size:14px;color:var(--smp-muted);margin-top:4px}
+          .smp-bid-form{display:flex;gap:10px;margin-top:12px}
+          .smp-bid-form input{flex:1;height:48px;border-radius:12px;border:1.5px solid var(--smp-hair);padding:0 14px;font:inherit;font-weight:600;box-sizing:border-box}
+          .smp-bid-history li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--smp-hair);font-size:14px}
+
+          .smp-admin-shell{width:100%;max-width:1200px;margin:0 auto;padding:28px 20px}
+          .smp-dash{display:grid;grid-template-columns:240px 1fr;gap:24px}
+          .smp-sidebar{background:#fff;border-radius:20px;padding:20px;height:fit-content}
+          .smp-sidebar h3{font-size:13px;color:var(--smp-muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 12px}
+          .smp-sidebar nav a{display:flex;align-items:center;padding:11px 14px;border-radius:12px;font-weight:500;margin-bottom:4px;color:#14171C;text-decoration:none}
+          .smp-sidebar nav a:hover,.smp-sidebar nav a.active{background:var(--smp-surface2);color:var(--smp-accent)}
+          .smp-panel{background:#fff;border-radius:20px;padding:28px}
+          .smp-panel h2{margin:0 0 6px}
+          .smp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+          .smp-stat{background:var(--smp-surface);border-radius:16px;padding:18px}
+          .smp-stat b{display:block;font-size:28px;font-weight:700}
+          .smp-stat span{font-size:13px;color:var(--smp-muted)}
+          .smp-table-wrap{overflow-x:auto}
+          .smp-panel table{width:100%;border-collapse:collapse;font-size:14px}
+          .smp-panel th,.smp-panel td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--smp-hair)}
+          .smp-panel th{font-size:12px;text-transform:uppercase;color:var(--smp-muted);font-weight:600}
+          .smp-panel td img{width:56px;height:40px;object-fit:cover;border-radius:8px;display:block}
+          .smp-status{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+          .smp-status.live{background:rgba(14,159,110,.12);color:var(--smp-success)}
+          .smp-status.pending{background:rgba(255,86,49,.12);color:var(--smp-accent)}
+          .smp-status.ended{background:rgba(86,96,109,.12);color:var(--smp-muted)}
+          .smp-actions{display:flex;gap:8px;flex-wrap:wrap}
+          .smp-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+          .smp-upload-box{border:1.5px dashed var(--smp-hair);border-radius:12px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px}
+          .smp-upload-thumbs{display:flex;flex-wrap:wrap;gap:8px}
+          .smp-upload-thumbs img{width:72px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--smp-hair)}
+          .smp-modal-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}
+
+          .smp-toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:#14171C;color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:all .3s;z-index:100000;pointer-events:none}
+          .smp-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+          @media (max-width:900px){
+            .smp-bid-detail,.smp-dash,.smp-add-grid{grid-template-columns:1fr}
+            .smp-stats{grid-template-columns:1fr 1fr}
+          }
+          @media (max-width:560px){
+            .smp-stats{grid-template-columns:1fr}
+            .smp-modal{padding:24px 18px}
+          }
+        </style>
+
+        <script>
+        (function(){
+          const FALLBACK_CAR_PHOTO = 'https://saadimotors.pk/img/site/shop-2.jpg';
+          const DEFAULT_CARS = [
+            { id: 'sm-1120', title: 'Nissan Sunny Dx 1987', body: 'Sedan', year: 1987, mileage: '—', images: ['https://saadimotors.pk/storage/cars/120/869665ae-e861-4ecb-947d-1118084c19fc-m.webp'], min: 5.5, max: 8, current: 6.5, status: 'live', durationHours: 24, endsAt: Date.now() + 18 * 3600 * 1000, description: 'Classic Nissan Sunny DX. Sedan in running condition. Ideal for city use.', bids: [{ name: 'Ahmed K.', amount: 6.5, time: Date.now() - 3600000, verified: true }] },
+            { id: 'sm-1119', title: 'Toyota Corolla Gli 2018', body: 'Sedan', year: 2018, mileage: '107,000 km', images: ['https://saadimotors.pk/storage/cars/119/5cac0d38-78c7-474b-8acd-7c88c17298d5-m.webp'], min: 42, max: 52, current: 48, status: 'live', durationHours: 48, endsAt: Date.now() + 36 * 3600 * 1000, description: 'Well-maintained Corolla GLi 2018. Petrol, automatic options available on request.', bids: [{ name: 'Sara M.', amount: 48, time: Date.now() - 7200000, verified: true }] },
+            { id: 'sm-1118', title: 'Toyota Corolla Grande x 2023', body: 'Sedan', year: 2023, mileage: '63,000 km', images: ['https://saadimotors.pk/storage/cars/118/8dbf46c5-9d13-4ea2-8237-ae08a9dd1783-m.webp'], min: 60, max: 72, current: 68, status: 'live', durationHours: 72, endsAt: Date.now() + 50 * 3600 * 1000, description: 'Almost new Corolla Grande X. Low mileage, full options.', bids: [] },
+            { id: 'sm-1117', title: 'Toyota Prado Tz 1997', body: 'Jeep', year: 1997, mileage: '—', images: ['https://saadimotors.pk/storage/cars/117/4cbd22fc-917e-42d9-b1ea-a6284ec48a69-l.webp'], min: 50, max: 65, current: 59, status: 'live', durationHours: 24, endsAt: Date.now() + 8 * 3600 * 1000, description: 'Automatic Prado TZ. Strong 4x4, ready for inspection.', bids: [{ name: 'Bilal R.', amount: 59, time: Date.now() - 1800000, verified: true }] },
+            { id: 'sm-1114', title: 'Suzuki Wagon R x 2017', body: 'Hatchback', year: 2017, mileage: '—', images: ['https://saadimotors.pk/storage/cars/114/f8a56720-0b68-42d7-9a4b-84340d38da26-m.webp'], min: 25, max: 32, current: 29.5, status: 'pending', durationHours: 24, endsAt: null, description: 'Automatic Wagon R. Compact and economical.', bids: [] }
+          ];
+
+          let state = { cars: [], user: null, isAdmin: false, currentCarId: null, uploadedCarImages: [] };
+          let stream = null;
+
+          function carCover(c) { return (c.images && c.images[0]) || c.image || FALLBACK_CAR_PHOTO; }
+          function load() {
+            try {
+              const raw = localStorage.getItem('saadi_bidding_v1');
+              if (raw) {
+                const data = JSON.parse(raw);
+                state.cars = (data.cars || DEFAULT_CARS).map(c => ({ ...c, images: c.images || (c.image ? [c.image] : [FALLBACK_CAR_PHOTO]) }));
+                state.user = data.user || null;
+              } else state.cars = JSON.parse(JSON.stringify(DEFAULT_CARS));
+            } catch { state.cars = JSON.parse(JSON.stringify(DEFAULT_CARS)); }
+          }
+          function save() {
+            try { localStorage.setItem('saadi_bidding_v1', JSON.stringify({ cars: state.cars, user: state.user })); }
+            catch { smpToast('Storage limit reached for uploaded photos; reduce image count/size.'); }
+          }
+          function smpToast(msg) {
+            const el = document.getElementById('smpToast');
+            el.textContent = msg; el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 2800);
+          }
+          function formatTimeLeft(endsAt) {
+            if (!endsAt) return '—';
+            const diff = endsAt - Date.now();
+            if (diff <= 0) return 'Ended';
+            const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000);
+            return h >= 24 ? Math.floor(h / 24) + 'd ' + (h % 24) + 'h' : h + 'h ' + m + 'm';
+          }
+
+          window.smpCloseAll = function() {
+            document.querySelectorAll('.smp-overlay').forEach(el => el.hidden = true);
+            document.documentElement.style.overflow = '';
+            if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+          };
+
+          window.smpOpenOverlay = function(name) {
+            smpCloseAll();
+            const target = document.getElementById('smp-overlay-' + name);
+            if (!target) return;
+            if (name === 'admin' && !state.isAdmin) return smpOpenOverlay('admin-login');
+            target.hidden = false;
+            document.documentElement.style.overflow = 'hidden';
+            if (name === 'mybids') renderMyBids();
+            if (name === 'admin') { smpShowPanel('overview'); renderAdmin(); }
+            if (name === 'bid' && state.currentCarId) renderBidDetail(state.currentCarId);
+            if (name === 'selfie') {
+              document.getElementById('smpSelfieVideo').style.display = 'block';
+              document.getElementById('smpSelfiePreview').style.display = 'none';
+              document.getElementById('smpBtnConfirmSelfie').style.display = 'none';
+              document.getElementById('smpBtnCapture').disabled = true;
+            }
+          };
+
+          function updateAuthUI() {
+            const box = document.getElementById('smpPortalAuth');
+            if (!box) return;
+            if (state.isAdmin) {
+              box.innerHTML = `<span class="smp-user-chip"><span class="smp-avatar">A</span> Admin</span>
+                <button type="button" class="smp-btn smp-btn-sign smp-btn-sm" onclick="smpOpenOverlay('admin')">Dashboard</button>
+                <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpAdminLogout()">Logout</button>`;
+            } else if (state.user) {
+              const initial = (state.user.name || 'U')[0].toUpperCase();
+              box.innerHTML = `<span class="smp-user-chip">${state.user.selfie ? `<img src="${state.user.selfie}" alt="">` : `<span class="smp-avatar">${initial}</span>`}${state.user.name}${state.user.selfie ? ' ✓' : ''}</span>
+                <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpOpenOverlay('mybids')">My Bids</button>
+                <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpLogoutUser()">Logout</button>
+                <button type="button" class="smp-btn smp-btn-sign smp-btn-sm" onclick="smpOpenOverlay('admin-login')">Admin</button>`;
+            } else {
+              box.innerHTML = `<button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpOpenOverlay('login')">Log in</button>
+                <button type="button" class="smp-btn smp-btn-accent smp-btn-sm" onclick="smpOpenOverlay('login')">Start bidding</button>
+                <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpOpenOverlay('mybids')">My Bids</button>
+                <button type="button" class="smp-btn smp-btn-sign smp-btn-sm" onclick="smpOpenOverlay('admin-login')">Admin</button>`;
+            }
+          }
+
+          window.smpMockGoogleLogin = function() {
+            state.user = { name: 'Google User', phone: '', provider: 'google', selfie: state.user?.selfie || null };
+            save(); updateAuthUI();
+            if (state.user.selfie) { smpCloseAll(); smpToast('Signed in with Google'); }
+            else smpOpenOverlay('selfie');
+          };
+
+          window.smpRegisterWithPhone = function() {
+            const name = document.getElementById('smpRegName').value.trim();
+            const phone = document.getElementById('smpRegPhone').value.trim();
+            if (name.length < 3) return smpToast('Please enter your full name');
+            if (phone.length < 10) return smpToast('Please enter a valid phone number');
+            state.user = { name, phone, provider: 'phone', selfie: null };
+            save(); updateAuthUI(); smpOpenOverlay('selfie');
+          };
+
+          window.smpLogoutUser = function() { state.user = null; save(); updateAuthUI(); smpCloseAll(); smpToast('Logged out'); };
+          window.smpAdminLogin = function() {
+            if (document.getElementById('smpAdminUser').value.trim() === 'admin' && document.getElementById('smpAdminPass').value === 'saadi2026') {
+              state.isAdmin = true; updateAuthUI(); smpOpenOverlay('admin');
+            } else smpToast('Invalid credentials');
+          };
+          window.smpAdminLogout = function() { state.isAdmin = false; updateAuthUI(); smpCloseAll(); smpToast('Admin logged out'); };
+
+          window.smpStartCamera = function() {
+            const video = document.getElementById('smpSelfieVideo');
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }).then(s => {
+              stream = s; video.srcObject = s; document.getElementById('smpBtnCapture').disabled = false;
+            }).catch(() => smpToast('Camera permission denied.'));
+          };
+
+          window.smpCaptureSelfie = function() {
+            const video = document.getElementById('smpSelfieVideo');
+            const canvas = document.getElementById('smpSelfieCanvas');
+            canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            const data = canvas.toDataURL('image/jpeg', 0.85);
+            const preview = document.getElementById('smpSelfiePreview');
+            preview.src = data; preview.style.display = 'block';
+            document.getElementById('smpBtnConfirmSelfie').style.display = 'inline-flex';
+            if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+            video.style.display = 'none';
+          };
+
+          window.smpConfirmSelfie = function() {
+            if (!state.user) return smpOpenOverlay('login');
+            state.user.selfie = document.getElementById('smpSelfiePreview').src;
+            save(); updateAuthUI(); smpCloseAll(); smpToast('Selfie verified! You can now place bids.');
+          };
+
+          function renderAuctions() {
+            const grid = document.getElementById('smpAuctionGrid');
+            if (!grid) return;
+            const live = state.cars.filter(c => c.status === 'live' || c.status === 'pending');
+            grid.innerHTML = live.length ? live.map(c => `
+              <article class="smp-ccard" onclick="smpOpenBid('${c.id}')">
+                <div class="smp-ph">
+                  <img src="${carCover(c)}" alt="${c.title}" loading="lazy">
+                  <span class="smp-tag ${c.status}">${c.status === 'live' ? 'Live' : 'Upcoming'}</span>
+                  <span class="smp-slip">PKR ${c.current} lakh</span>
+                </div>
+                <div class="smp-in">
+                  <h3>${c.title}</h3>
+                  <div class="smp-spec"><span>${c.body}</span>${c.mileage !== '—' ? `<span>${c.mileage}</span>` : ''}<span>${c.year}</span></div>
+                  <div class="smp-meta"><span>Min ${c.min} – Max ${c.max} lakh</span><span class="smp-timer">${c.status === 'live' ? formatTimeLeft(c.endsAt) : 'Not started'}</span></div>
+                  <button type="button" class="smp-btn smp-btn-accent smp-btn-sm" style="width:100%" onclick="event.stopPropagation();smpOpenBid('${c.id}')">${c.status === 'live' ? 'Place bid' : 'View details'}</button>
+                </div>
+              </article>
+            `).join('') : '<p style="color:#56606D">No active auctions right now.</p>';
+          }
+
+          window.smpOpenBid = function(id) { state.currentCarId = id; smpOpenOverlay('bid'); };
+
+          function renderBidDetail(id) {
+            const c = state.cars.find(x => x.id === id);
+            if (!c) return smpCloseAll();
+            const imgs = c.images && c.images.length ? c.images : [FALLBACK_CAR_PHOTO];
+            const canBid = state.user && state.user.selfie && c.status === 'live';
+            document.getElementById('smpBidDetail').innerHTML = `
+              <div>
+                <div class="smp-bid-gallery"><img id="smpActiveGalleryImg" src="${imgs[0]}" alt="${c.title}"></div>
+                ${imgs.length > 1 ? `<div class="smp-thumb-strip">${imgs.map((src, i) => `<img src="${src}" class="${i === 0 ? 'active' : ''}" onclick="smpSwitchGalleryImg(this,'${src}')">`).join('')}</div>` : ''}
+                <div style="margin-top:18px">
+                  <h2 style="margin-bottom:8px">${c.title}</h2>
+                  <p style="color:#56606D">${c.description || ''}</p>
+                </div>
+              </div>
+              <div>
+                <div class="smp-price-box">
+                  <div style="font-size:13px;color:#56606D;font-weight:600">Current highest bid</div>
+                  <div class="smp-current">PKR ${c.current} lakh</div>
+                  <div class="smp-range">Allowed range: ${c.min} – ${c.max} lakh · ${c.status === 'live' ? 'Ends in ' + formatTimeLeft(c.endsAt) : 'Auction not live'}</div>
+                  ${canBid ? `<div class="smp-bid-form"><input type="number" id="smpBidAmount" step="0.1" min="${Math.max(c.current + 0.1, c.min)}" max="${c.max}" placeholder="Your bid (lakh)"><button type="button" class="smp-btn smp-btn-accent" onclick="smpPlaceBid('${c.id}')">Place bid</button></div>`
+                    : !state.user ? `<button type="button" class="smp-btn smp-btn-accent" style="width:100%;margin-top:14px" onclick="smpOpenOverlay('login')">Log in to bid</button>`
+                    : !state.user.selfie ? `<button type="button" class="smp-btn smp-btn-accent" style="width:100%;margin-top:14px" onclick="smpOpenOverlay('selfie')">Complete selfie verification</button>`
+                    : `<p style="margin-top:14px;font-size:14px;color:#56606D">This auction is not accepting bids right now.</p>`}
+                </div>
+                <div class="smp-bid-history">
+                  <h3 style="font-size:16px;margin-bottom:10px">Recent bids</h3>
+                  <ul style="list-style:none;padding:0;margin:0">${(c.bids || []).slice().reverse().map(b => `<li><span style="font-weight:600">${b.name} ${b.verified ? '✓' : ''}</span><span>PKR ${b.amount} lakh</span></li>`).join('') || '<li style="color:#56606D">No bids yet.</li>'}</ul>
+                </div>
+              </div>`;
+          }
+
+          window.smpSwitchGalleryImg = function(el, src) {
+            document.getElementById('smpActiveGalleryImg').src = src;
+            document.querySelectorAll('.smp-thumb-strip img').forEach(img => img.classList.remove('active'));
+            el.classList.add('active');
+          };
+
+          window.smpPlaceBid = function(id) {
+            if (!state.user?.selfie) { smpToast('Complete selfie verification first'); return smpOpenOverlay('selfie'); }
+            const c = state.cars.find(x => x.id === id);
+            const amount = parseFloat(document.getElementById('smpBidAmount').value);
+            if (!c || c.status !== 'live' || isNaN(amount) || amount <= c.current || amount < c.min || amount > c.max) return smpToast('Enter a valid bid inside the range');
+            c.current = amount;
+            c.bids.push({ name: state.user.name, amount, time: Date.now(), verified: true, phone: state.user.phone || '' });
+            save(); smpToast(`Bid of PKR ${amount} lakh placed`); renderBidDetail(id); renderAuctions();
+          };
+
+          function renderMyBids() {
+            const box = document.getElementById('smpMyBidsList');
+            if (!state.user) return box.innerHTML = '<p style="color:#56606D">Please log in to see your bids.</p>';
+            const mine = state.cars.filter(c => (c.bids || []).some(b => b.name === state.user.name));
+            box.innerHTML = mine.length ? `<div class="smp-lot-grid">${mine.map(c => `<article class="smp-ccard" onclick="smpOpenBid('${c.id}')"><div class="smp-ph"><img src="${carCover(c)}" alt="${c.title}"><span class="smp-slip">Current: ${c.current} lakh</span></div><div class="smp-in"><h3>${c.title}</h3></div></article>`).join('')}</div>` : '<p style="color:#56606D">No bids placed yet.</p>';
+          }
+
+          window.smpShowPanel = function(name) {
+            ['overview','cars','add','bids'].forEach(p => { const el = document.getElementById('smp-panel-' + p); if (el) el.style.display = p === name ? 'block' : 'none'; });
+            document.querySelectorAll('.smp-sidebar nav a').forEach(a => a.classList.toggle('active', a.dataset.panel === name));
+            if (name !== 'add') renderAdmin();
+          };
+
+          function renderAdmin() {
+            const live = state.cars.filter(c => c.status === 'live').length;
+            const pending = state.cars.filter(c => c.status === 'pending').length;
+            const totalBids = state.cars.reduce((s, c) => s + (c.bids || []).length, 0);
+            document.getElementById('smpAdminStats').innerHTML = `<div class="smp-stat"><b>${state.cars.length}</b><span>Total cars</span></div><div class="smp-stat"><b>${live}</b><span>Live auctions</span></div><div class="smp-stat"><b>${pending}</b><span>Pending</span></div><div class="smp-stat"><b>${totalBids}</b><span>Total bids</span></div>`;
+            document.getElementById('smpAdminCarsTable').innerHTML = state.cars.map(c => `<tr><td><div style="display:flex;align-items:center;gap:10px"><img src="${carCover(c)}" alt=""><div><b>${c.title}</b><br><span style="color:#56606D;font-size:12px">${c.body} · ${c.year}</span></div></div></td><td><span class="smp-status ${c.status}">${c.status}</span></td><td>PKR ${c.current}</td><td>${c.status === 'live' ? formatTimeLeft(c.endsAt) : '—'}</td><td class="smp-actions">${c.status !== 'live' ? `<button type="button" class="smp-btn smp-btn-success smp-btn-sm" onclick="smpStartAuction('${c.id}')">Start</button>` : `<button type="button" class="smp-btn smp-btn-danger smp-btn-sm" onclick="smpStopAuction('${c.id}')">Stop</button>`}<button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpRemoveCar('${c.id}')">Remove</button></td></tr>`).join('');
+            const allBids = []; state.cars.forEach(c => (c.bids || []).forEach(b => allBids.push({ ...b, car: c.title }))); allBids.sort((a, b) => b.time - a.time);
+            document.getElementById('smpAdminBidsTable').innerHTML = allBids.slice(0, 40).map(b => `<tr><td>${new Date(b.time).toLocaleString()}</td><td>${b.name}</td><td>${b.car}</td><td>PKR ${b.amount} lakh</td><td>${b.verified ? '✓ Yes' : 'No'}</td></tr>`).join('') || '<tr><td colspan="5" style="color:#56606D">No bids yet</td></tr>';
+          }
+
+          window.smpStartAuction = function(id) { const c = state.cars.find(x => x.id === id); if (!c) return; c.status = 'live'; c.endsAt = Date.now() + (c.durationHours || 24) * 3600000; save(); renderAdmin(); renderAuctions(); };
+          window.smpStopAuction = function(id) { const c = state.cars.find(x => x.id === id); if (!c) return; c.status = 'ended'; save(); renderAdmin(); renderAuctions(); };
+          window.smpRemoveCar = function(id) { if (!confirm('Remove this car?')) return; state.cars = state.cars.filter(x => x.id !== id); save(); renderAdmin(); renderAuctions(); };
+
+          window.smpHandleCarImageUpload = function(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+            Promise.all(files.map(file => new Promise(resolve => {
+              const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsDataURL(file);
+            }))).then(dataUrls => {
+              state.uploadedCarImages = dataUrls;
+              document.getElementById('smpCarUploadThumbs').innerHTML = dataUrls.map(src => `<img src="${src}" alt="Preview">`).join('');
+            });
+          };
+
+          window.smpAddCarAuction = function() {
+            const title = document.getElementById('smpCarTitle').value.trim();
+            const body = document.getElementById('smpCarBody').value;
+            const year = parseInt(document.getElementById('smpCarYear').value, 10) || new Date().getFullYear();
+            const mileage = document.getElementById('smpCarMileage').value.trim() || '—';
+            const min = parseFloat(document.getElementById('smpCarMin').value);
+            const max = parseFloat(document.getElementById('smpCarMax').value);
+            const durationHours = parseInt(document.getElementById('smpCarDuration').value, 10) || 24;
+            const description = document.getElementById('smpCarDesc').value.trim();
+            const images = state.uploadedCarImages.length ? [...state.uploadedCarImages] : [FALLBACK_CAR_PHOTO];
+            if (!title) return smpToast('Enter car title');
+            if (isNaN(min) || isNaN(max) || min >= max) return smpToast('Enter valid min and max prices');
+            state.cars.unshift({
+              id: 'sm-' + Date.now().toString(36), title, body, year, mileage, images,
+              min, max, current: min, status: 'live', durationHours,
+              endsAt: Date.now() + durationHours * 3600000, description, bids: []
+            });
+            save();
+            state.uploadedCarImages = [];
+            document.getElementById('smpCarImagesInput').value = '';
+            document.getElementById('smpCarUploadThumbs').innerHTML = '';
+            ['smpCarTitle','smpCarYear','smpCarMileage','smpCarMin','smpCarMax','smpCarDesc'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            smpToast('Car added and auction started');
+            smpShowPanel('cars'); renderAdmin(); renderAuctions();
+          };
+
+          load(); updateAuthUI(); renderAuctions();
+          setInterval(() => {
+            renderAuctions();
+            if (!document.getElementById('smp-overlay-bid').hidden && state.currentCarId) renderBidDetail(state.currentCarId);
+          }, 60000);
+        })();
+        </script>
+
+
         <section class="sec" id="sold">
             <div class="wrap">
                 <div class="sec-head">
