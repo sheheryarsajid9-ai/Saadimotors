@@ -589,7 +589,7 @@
               <div>
                 <div class="smp-badge-live"><i></i> Live car auctions</div>
                 <h2>Live Bidding Portal</h2>
-                <p>Bid on verified cars at Saadi Motors. Sign in with Google or phone number and complete a quick selfie verification before placing your first bid.</p>
+                <p>Bid on verified cars at Saadi Motors. Sign in with your phone number and password, then complete a quick selfie verification before placing your first bid.</p>
               </div>
               <div class="smp-header-actions" id="smpPortalAuth">
                 <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpOpenOverlay('login')">Log in</button>
@@ -608,21 +608,43 @@
             <button type="button" class="smp-close" onclick="smpCloseAll()" aria-label="Close">&times;</button>
             <div class="smp-auth-wrap">
               <h2>Welcome to Saadi Motors Bidding</h2>
-              <p class="smp-sub">Log in or create an account to place verified bids.</p>
-              <button type="button" class="smp-google-btn" onclick="smpMockGoogleLogin()">
-                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                Continue with Google
-              </button>
-              <div class="smp-divider">or use phone number</div>
-              <div class="smp-form-group">
-                <label>Full name</label>
-                <input type="text" id="smpRegName" placeholder="Your full name" maxlength="60">
+              <p class="smp-sub">Log in or create your personal account to place verified bids.</p>
+
+              <div class="smp-auth-tabs">
+                <button type="button" class="smp-auth-tab active" id="smpTabLogin" onclick="smpSwitchAuthTab('login')">Log in</button>
+                <button type="button" class="smp-auth-tab" id="smpTabRegister" onclick="smpSwitchAuthTab('register')">Create account</button>
               </div>
-              <div class="smp-form-group">
-                <label>WhatsApp / Phone number</label>
-                <input type="tel" id="smpRegPhone" placeholder="03XX XXXXXXX" inputmode="tel">
+
+              <!-- Login Form -->
+              <div id="smpFormLogin">
+                <div class="smp-form-group">
+                  <label>WhatsApp / Phone number</label>
+                  <input type="tel" id="smpLoginPhone" placeholder="03XX XXXXXXX" inputmode="tel">
+                </div>
+                <div class="smp-form-group">
+                  <label>Password</label>
+                  <input type="password" id="smpLoginPass" placeholder="Enter your password">
+                </div>
+                <button type="button" class="smp-btn smp-btn-accent" style="width:100%" onclick="smpLoginWithPassword()">Log in</button>
               </div>
-              <button type="button" class="smp-btn smp-btn-accent" style="width:100%" onclick="smpRegisterWithPhone()">Continue</button>
+
+              <!-- Create Account Form -->
+              <div id="smpFormRegister" style="display:none">
+                <div class="smp-form-group">
+                  <label>Full name</label>
+                  <input type="text" id="smpRegName" placeholder="Your full name" maxlength="60">
+                </div>
+                <div class="smp-form-group">
+                  <label>WhatsApp / Phone number</label>
+                  <input type="tel" id="smpRegPhone" placeholder="03XX XXXXXXX" inputmode="tel">
+                </div>
+                <div class="smp-form-group">
+                  <label>Create password</label>
+                  <input type="password" id="smpRegPass" placeholder="At least 6 characters">
+                </div>
+                <button type="button" class="smp-btn smp-btn-accent" style="width:100%" onclick="smpRegisterWithPhone()">Create account &amp; continue</button>
+              </div>
+
               <p style="text-align:center;margin-top:20px;font-size:13px;color:#56606D">
                 Admin? <a href="#" onclick="smpOpenOverlay('admin-login');return false" style="color:#CF3A18;font-weight:600">Admin login</a>
               </p>
@@ -837,11 +859,9 @@
           .smp-form-group select,
           .smp-overlay textarea{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--smp-hair);background:#fff;font:inherit;font-weight:500;padding:0 14px;color:#14171C;box-sizing:border-box}
           .smp-overlay textarea{height:96px;padding:12px 14px;resize:vertical}
-          .smp-divider{display:flex;align-items:center;gap:14px;margin:20px 0;color:var(--smp-muted);font-size:13px}
-          .smp-divider::before,.smp-divider::after{content:"";flex:1;height:1px;background:var(--smp-hair)}
-          .smp-google-btn{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--smp-hair);background:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;cursor:pointer;color:#14171C;font-family:inherit;font-size:15px}
-          .smp-google-btn:hover{background:var(--smp-surface)}
-          .smp-google-btn svg{width:20px;height:20px}
+          .smp-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--smp-surface);padding:4px;border-radius:12px;margin-bottom:16px}
+          .smp-auth-tab{height:38px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--smp-muted);cursor:pointer;transition:all .15s ease}
+          .smp-auth-tab.active{background:#fff;color:var(--smp-ink);box-shadow:0 2px 6px rgba(20,23,28,.08)}
 
           .smp-selfie-box{text-align:center}
           .smp-video-wrap{position:relative;width:100%;aspect-ratio:4/3;background:#000;border-radius:16px;overflow:hidden;margin:16px 0}
@@ -914,7 +934,7 @@
             { id: 'sm-1114', title: 'Suzuki Wagon R x 2017', body: 'Hatchback', year: 2017, mileage: '—', images: ['https://saadimotors.pk/storage/cars/114/f8a56720-0b68-42d7-9a4b-84340d38da26-m.webp'], min: 25, max: 32, current: 29.5, status: 'pending', durationHours: 24, endsAt: null, description: 'Automatic Wagon R. Compact and economical.', bids: [] }
           ];
 
-          let state = { cars: [], user: null, isAdmin: false, currentCarId: null, uploadedCarImages: [] };
+          let state = { cars: [], user: null, users: [], isAdmin: false, currentCarId: null, uploadedCarImages: [] };
           let stream = null;
 
           function carCover(c) { return (c.images && c.images[0]) || c.image || FALLBACK_CAR_PHOTO; }
@@ -925,11 +945,12 @@
                 const data = JSON.parse(raw);
                 state.cars = (data.cars || DEFAULT_CARS).map(c => ({ ...c, images: c.images || (c.image ? [c.image] : [FALLBACK_CAR_PHOTO]) }));
                 state.user = data.user || null;
+                state.users = data.users || [];
               } else state.cars = JSON.parse(JSON.stringify(DEFAULT_CARS));
             } catch { state.cars = JSON.parse(JSON.stringify(DEFAULT_CARS)); }
           }
           function save() {
-            try { localStorage.setItem('saadi_bidding_v1', JSON.stringify({ cars: state.cars, user: state.user })); }
+            try { localStorage.setItem('saadi_bidding_v1', JSON.stringify({ cars: state.cars, user: state.user, users: state.users })); }
             catch { smpToast('Storage limit reached for uploaded photos; reduce image count/size.'); }
           }
           function smpToast(msg) {
@@ -978,7 +999,7 @@
                 <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpAdminLogout()">Logout</button>`;
             } else if (state.user) {
               const initial = (state.user.name || 'U')[0].toUpperCase();
-              box.innerHTML = `<span class="smp-user-chip">${state.user.selfie ? `<img src="${state.user.selfie}" alt="">` : `<span class="smp-avatar">${initial}</span>`}${state.user.name}${state.user.selfie ? ' ✓' : ''}</span>
+              box.innerHTML = `<span class="smp-user-chip">${state.user.selfie ? `<img src="${state.user.selfie}" alt="">` : (state.user.picture ? `<img src="${state.user.picture}" alt="">` : `<span class="smp-avatar">${initial}</span>`)}${state.user.name}${state.user.selfie ? ' ✓' : ''}</span>
                 <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpOpenOverlay('mybids')">My Bids</button>
                 <button type="button" class="smp-btn smp-btn-line smp-btn-sm" onclick="smpLogoutUser()">Logout</button>
                 <button type="button" class="smp-btn smp-btn-sign smp-btn-sm" onclick="smpOpenOverlay('admin-login')">Admin</button>`;
@@ -990,19 +1011,56 @@
             }
           }
 
-          window.smpMockGoogleLogin = function() {
-            state.user = { name: 'Google User', phone: '', provider: 'google', selfie: state.user?.selfie || null };
+          function normalizePhone(p) {
+            return (p || '').replace(/\D/g, '');
+          }
+
+          function syncCurrentUserToUsers() {
+            if (!state.user) return;
+            const key = normalizePhone(state.user.phone);
+            if (!key) return;
+            const idx = state.users.findIndex(u => normalizePhone(u.phone) === key);
+            if (idx >= 0) state.users[idx] = { ...state.users[idx], ...state.user };
+            else state.users.push({ ...state.user });
+          }
+
+          window.smpSwitchAuthTab = function(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('smpTabLogin').classList.toggle('active', isLogin);
+            document.getElementById('smpTabRegister').classList.toggle('active', !isLogin);
+            document.getElementById('smpFormLogin').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('smpFormRegister').style.display = isLogin ? 'none' : 'block';
+          };
+
+          window.smpLoginWithPassword = function() {
+            const phone = normalizePhone(document.getElementById('smpLoginPhone').value);
+            const pass = document.getElementById('smpLoginPass').value;
+            if (phone.length < 10) return smpToast('Enter a valid phone number');
+            if (!pass) return smpToast('Enter your password');
+            const found = state.users.find(u => u.provider === 'phone' && normalizePhone(u.phone) === phone);
+            if (!found) return smpToast('No account found for this phone number. Please create an account.');
+            if (found.password !== pass) return smpToast('Incorrect password. Please try again.');
+            state.user = { ...found };
             save(); updateAuthUI();
-            if (state.user.selfie) { smpCloseAll(); smpToast('Signed in with Google'); }
+            if (state.user.selfie) { smpCloseAll(); smpToast('Welcome back, ' + state.user.name); }
             else smpOpenOverlay('selfie');
           };
 
           window.smpRegisterWithPhone = function() {
             const name = document.getElementById('smpRegName').value.trim();
-            const phone = document.getElementById('smpRegPhone').value.trim();
+            const rawPhone = document.getElementById('smpRegPhone').value.trim();
+            const phone = normalizePhone(rawPhone);
+            const password = document.getElementById('smpRegPass').value;
             if (name.length < 3) return smpToast('Please enter your full name');
             if (phone.length < 10) return smpToast('Please enter a valid phone number');
-            state.user = { name, phone, provider: 'phone', selfie: null };
+            if (password.length < 6) return smpToast('Password must be at least 6 characters');
+            if (state.users.some(u => u.provider === 'phone' && normalizePhone(u.phone) === phone)) {
+              smpSwitchAuthTab('login');
+              document.getElementById('smpLoginPhone').value = rawPhone;
+              return smpToast('Phone number already registered. Please log in.');
+            }
+            state.user = { name, phone: rawPhone, password, provider: 'phone', selfie: null };
+            syncCurrentUserToUsers();
             save(); updateAuthUI(); smpOpenOverlay('selfie');
           };
 
@@ -1037,6 +1095,7 @@
           window.smpConfirmSelfie = function() {
             if (!state.user) return smpOpenOverlay('login');
             state.user.selfie = document.getElementById('smpSelfiePreview').src;
+            syncCurrentUserToUsers();
             save(); updateAuthUI(); smpCloseAll(); smpToast('Selfie verified! You can now place bids.');
           };
 
